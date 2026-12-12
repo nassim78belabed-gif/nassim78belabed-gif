@@ -15,6 +15,7 @@
 | [Domostore](https://github.com/nassim78belabed-gif/domostore) | Volet roulant connecté (ESP32, ESPHome, Home Assistant). 3e prix de l'Académie de Versailles aux Olympiades des Sciences de l'Ingénieur |
 | [Oscillo bot](https://github.com/nassim78belabed-gif/oscillo-bot) | Robot suiveur de ligne en équipe pour le concours de Cachan : capteurs IR, régulation PID, séquences d'actions |
 | [Escape Race](https://github.com/nassim78belabed-gif/escape-race) | Robot autonome évitant les obstacles avec capteurs à ultrasons (Arduino) |
+| [BIP solar tracker + onduleur](https://github.com/nassim78belabed-gif/bip-solar-tracker-inverter) | Bras robot qui oriente un panneau solaire vers la lumière (4 LDR, PID, INA219) et onduleur 50 Hz en SPWM. Projet BIP 2026 avec des étudiants belges et italiens |
 
 ## Compétences
 
