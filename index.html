@@ -23,9 +23,20 @@
       <a href="#cv">CV</a>
       <a href="#contact">Contact et réseaux</a>
     </nav>
+    <button id="world" class="switch" type="button" role="switch" aria-checked="false" aria-label="Changer de monde" title="Monde 1 : portfolio · Monde 2 : atelier 3D"><span class="sw-slot"><span class="sw-lever"></span></span><span class="led"></span></button>
     <button id="theme" title="Changer de thème" aria-label="Changer de thème">◐</button>
   </div>
 </header>
+
+<section id="world2" aria-label="Monde 2 : atelier 3D">
+  <div id="stage"></div>
+  <p id="stage-hint">Atelier 3D · glisse pour tourner, clique sur un objet</p>
+  <p id="stage-tip" hidden></p>
+  <div id="stage-panel" hidden role="dialog" aria-label="Détail du projet">
+    <div class="sp-bar"><button id="sp-back" type="button">← Retour à la chambre</button><span id="sp-title"></span><a id="sp-open" href="#">Voir dans le portfolio</a></div>
+    <div id="sp-body" class="spage"></div>
+  </div>
+</section>
 
 <main>
 
@@ -880,6 +891,17 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
+  window.goPortfolio = function (hash) { setWorld(1); location.hash = hash; };
+  // interrupteur : monde 1 (portfolio) / monde 2 (atelier 3D)
+  var sw = document.getElementById('world');
+  function setWorld(n) {
+    if (n === 2) root.setAttribute('data-world', '2'); else root.removeAttribute('data-world');
+    sw.setAttribute('aria-checked', n === 2 ? 'true' : 'false');
+    try { localStorage.setItem('world', String(n)); } catch (e) {}
+  }
+  try { if (localStorage.getItem('world') === '2') setWorld(2); } catch (e) {}
+  sw.addEventListener('click', function () { setWorld(root.getAttribute('data-world') === '2' ? 1 : 2); });
+  document.getElementById('nav').addEventListener('click', function () { setWorld(1); });
   // visionneuse : clic sur une photo d'une galerie = plein écran
   var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'),
       lbCount = lb.querySelector('.lb-count'), list = [], cur = 0, lastFocus = null;
@@ -891,7 +913,7 @@
     lbCount.textContent = (cur + 1) + ' / ' + list.length;
   }
   function lbOpen(im) {
-    list = Array.prototype.slice.call(im.closest('.page').querySelectorAll('.gallery img'));
+    list = Array.prototype.slice.call(im.closest('.page, .spage').querySelectorAll('.gallery img'));
     lb.classList.toggle('single', list.length < 2);
     lastFocus = document.activeElement;
     lb.hidden = false; document.body.classList.add('lb-open');
@@ -940,5 +962,7 @@
   });
 })();
 </script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/monde2.js"></script>
 </body>
 </html>
