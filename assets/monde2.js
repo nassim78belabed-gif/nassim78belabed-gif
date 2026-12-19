@@ -147,61 +147,142 @@
     return t;
   }
 
+  /* ---------- formes arrondies, câbles ---------- */
+  function rrShape(w, h, r, P) {
+    var s = new (P || THREE.Shape)(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    return s;
+  }
+  // boîte aux arêtes arrondies (rayon r), épaisseur d selon z
+  function rbox(w, h, d, r, m, x, y, z, parent) {
+    r = Math.min(r, w / 2 - 0.0002, h / 2 - 0.0002);
+    var b = Math.min(r * 0.5, d * 0.3);
+    var geo = new THREE.ExtrudeGeometry(rrShape(w - 2 * b, h - 2 * b, Math.max(r - b, 0.0004)), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 6 });
+    geo.translate(0, 0, -(d - 2 * b) / 2);
+    return put(new THREE.Mesh(geo, m), x, y, z, parent);
+  }
+  // plaque posée à plat : largeur w (x), profondeur dp (z), hauteur h (y)
+  function slab(w, dp, h, r, m, x, y, z, parent) {
+    var me = rbox(w, dp, h, r, m); me.rotation.x = -Math.PI / 2;
+    return put(me, x, y, z, parent);
+  }
+  // cylindre entre deux points
+  function limb(a, b, r, m, parent) {
+    var p0 = new THREE.Vector3(a[0], a[1], a[2]), p1 = new THREE.Vector3(b[0], b[1], b[2]), dir = p1.clone().sub(p0), len = dir.length();
+    var me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), m);
+    me.position.copy(p0).add(p1).multiplyScalar(0.5);
+    me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    if (parent) parent.add(me);
+    return me;
+  }
+  function cable(pts, r, m, parent) {
+    var c = new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
+    var me = new THREE.Mesh(new THREE.TubeGeometry(c, 40, r, 6, false), m);
+    (parent || scene).add(me);
+    return me;
+  }
+  function podTex() {
+    return canvasTex(128, 96, function (g, w, h) {
+      g.fillStyle = '#0d1522'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#1d2c47'; g.fillRect(0, 0, w, 14);
+      g.fillStyle = '#7aa2ff'; g.fillRect(6, 5, 40, 4);
+      g.fillStyle = '#34415c'; g.fillRect(8, 22, 34, 34);
+      g.fillStyle = '#9aa7bd';
+      for (var i = 0; i < 3; i++) g.fillRect(52, 24 + i * 12, 60 - i * 10, 5);
+      g.fillStyle = '#34415c'; g.fillRect(8, 68, w - 16, 4);
+      g.fillStyle = '#7aa2ff'; g.fillRect(8, 68, 56, 4);
+    });
+  }
+  function segTex() {
+    return canvasTex(64, 64, function (g, w, h) {
+      g.fillStyle = '#bfc3c8'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#8c9199'; g.font = 'bold 56px monospace'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('88', w / 2, h / 2 + 2);
+    });
+  }
+
   /* ---------- objets du bureau ---------- */
   function monitor(x, ry, tex) {
-    var g = new THREE.Group();
-    box(0.54, 0.31, 0.02, mat(0x15181d, 0.5), 0, 0, 0, g);
-    put(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.28), screenMat(tex)), 0, 0, 0.0105, g);
-    cyl(0.012, 0.012, 0.08, mat(0x20242b, 0.5, 0.4), 0, -0.2, -0.012, g);
-    box(0.2, 0.008, 0.14, mat(0x20242b, 0.5, 0.4), 0, -0.231, 0.02, g);
+    var g = new THREE.Group(), body = mat(0x15181d, 0.45), stand = mat(0x20242b, 0.45, 0.4);
+    rbox(0.54, 0.31, 0.022, 0.008, body, 0, 0, 0, g);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.28), screenMat(tex)), 0, 0.004, 0.0115, g);
+    box(0.006, 0.004, 0.002, mat(0x2fd06a, 0.4, 0, { emissive: 0x2fd06a, emissiveIntensity: 0.8 }), 0.24, -0.146, 0.0115, g);
+    rbox(0.05, 0.08, 0.012, 0.004, stand, 0, -0.195, -0.016, g);
+    slab(0.2, 0.15, 0.008, 0.04, stand, 0, -0.231, 0.03, g);
     g.position.set(x, T + 0.235, -0.22); g.rotation.y = ry;
     scene.add(g); tag(g, 'CV', '#cv');
     return g;
   }
+  // clavier 60 % (disposition du Ducky One 2 Mini) : 5 rangées, 15 unités de large
   function keyboard() {
-    var g = new THREE.Group(), keyM = mat(0x2a2b31, 0.6);
-    box(0.29, 0.018, 0.1, mat(0x141418, 0.6), 0, 0.009, 0, g);
-    var inst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.0175, 0.008, 0.0175), keyM, 70), m4 = new THREE.Matrix4(), n = 0;
-    for (var r = 0; r < 5; r++) for (var c = 0; c < 14; c++) {
-      m4.makeTranslation(-0.1332 + c * 0.0205, 0.021, -0.041 + r * 0.0205); inst.setMatrixAt(n++, m4);
-    }
-    g.add(inst);
+    var g = new THREE.Group(), P = 0.01905;
+    var rows = [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+      [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
+      [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25],
+      [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75],
+      [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25]
+    ];
+    var count = 0; rows.forEach(function (r) { count += r.length; });
+    slab(15 * P + 0.012, 5 * P + 0.012, 0.016, 0.006, mat(0x131316, 0.55), 0, 0.008, 0, g);
+    var keys = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(0x24252b, 0.55), count), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), n = 0;
+    rows.forEach(function (row, ri) {
+      var x = -7.5 * P;
+      row.forEach(function (w) {
+        m4.compose(new THREE.Vector3(x + w * P / 2, 0.0205, (ri - 2) * P), q, new THREE.Vector3(w * P - 0.0016, 0.009, P - 0.0016));
+        keys.setMatrixAt(n++, m4); x += w * P;
+      });
+    });
+    g.add(keys);
     g.position.set(-0.05, T, 0.13); scene.add(g);
+    var cab = mat(0x0c0c0e, 0.7);
+    cable([[-0.05, T + 0.012, 0.075], [-0.05, T + 0.003, -0.02], [0.0, T + 0.003, -0.12], [0.0, T + 0.003, -0.3], [0.0, T - 0.2, -0.42]], 0.0025, cab);
   }
   function mouseAndPad() {
-    box(0.34, 0.002, 0.24, mat(0x1c1f26, 0.9), 0.27, T + 0.001, 0.13, scene);
-    var g = new THREE.Group(), body = ball(0.03, mat(0x0e0e10, 0.4), 0, 0.016, 0, g);
-    body.scale.set(0.95, 0.55, 1.55);
-    box(0.004, 0.002, 0.04, mat(0x00ff66, 0.4, 0, { emissive: 0x00ff66, emissiveIntensity: 0.6 }), 0, 0.027, -0.005, g);
-    g.position.set(0.27, T + 0.002, 0.13); scene.add(g);
+    slab(0.34, 0.24, 0.003, 0.012, mat(0x1c1f26, 0.9), 0.27, T + 0.0015, 0.13, scene);
+    var g = new THREE.Group(), black = mat(0x0e0e10, 0.35);
+    var body = ball(0.03, black, 0, 0.015, 0, g); body.scale.set(0.95, 0.5, 1.55);
+    box(0.0012, 0.002, 0.03, mat(0x2a2a2e, 0.5), 0, 0.0285, -0.022, g);             // séparation des boutons
+    var wheel = cyl(0.0045, 0.0045, 0.006, mat(0x2fd06a, 0.4, 0, { emissive: 0x2fd06a, emissiveIntensity: 0.4 }), 0, 0.0285, -0.02, g); wheel.rotation.z = Math.PI / 2;
+    box(0.006, 0.0015, 0.014, mat(0x2fd06a, 0.4, 0, { emissive: 0x2fd06a, emissiveIntensity: 0.7 }), 0, 0.0275, 0.018, g);
+    g.position.set(0.27, T + 0.003, 0.13); scene.add(g);
+    cable([[0.27, T + 0.008, 0.085], [0.42, T + 0.003, -0.05], [0.52, T + 0.003, -0.3], [0.55, T - 0.2, -0.42]], 0.0025, mat(0x0c0c0e, 0.7));
   }
   function oscilloscope() {
-    var g = new THREE.Group();
-    box(0.32, 0.16, 0.37, mat(0xcfd3d8, 0.6), 0, 0.08, 0, g);
-    box(0.32, 0.16, 0.01, mat(0x2b2f36, 0.5), 0, 0.08, 0.185, g);
-    put(new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.09), screenMat(oscTex())), -0.07, 0.095, 0.1905, g);
-    for (var i = 0; i < 4; i++) {
-      var k = cyl(0.011, 0.011, 0.014, mat(0x9aa0a8, 0.4, 0.5), 0.045 + (i % 2) * 0.05, 0.115 - Math.floor(i / 2) * 0.045, 0.197, g);
-      k.rotation.x = Math.PI / 2;
-    }
-    for (var j = 0; j < 2; j++) { var b = cyl(0.007, 0.007, 0.012, mat(0xd8b64a, 0.4, 0.6), -0.1 + j * 0.05, 0.03, 0.196, g); b.rotation.x = Math.PI / 2; }
+    var g = new THREE.Group(), grey = mat(0xcfd3d8, 0.55), dk = mat(0x2b2f36, 0.5), met = mat(0x9aa0a8, 0.35, 0.6);
+    rbox(0.32, 0.16, 0.37, 0.01, grey, 0, 0.08, 0, g);
+    rbox(0.3, 0.14, 0.012, 0.006, dk, 0, 0.08, 0.186, g);
+    box(0.132, 0.102, 0.002, mat(0x050505, 0.4), -0.07, 0.095, 0.1922, g);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.09), screenMat(oscTex())), -0.07, 0.095, 0.1935, g);
+    [[0.05, 0.115], [0.1, 0.115], [0.05, 0.075], [0.1, 0.075]].forEach(function (k) {
+      var c = cyl(0.012, 0.012, 0.014, met, k[0], k[1], 0.199, g); c.rotation.x = Math.PI / 2;
+      var cap = cyl(0.008, 0.008, 0.004, dk, k[0], k[1], 0.2085, g); cap.rotation.x = Math.PI / 2;
+    });
+    for (var i = 0; i < 5; i++) box(0.012, 0.006, 0.004, mat(0x59606a, 0.5), -0.115 + i * 0.02, 0.035, 0.194, g);
+    for (var j = 0; j < 2; j++) { var b = cyl(0.008, 0.008, 0.012, met, 0.07 + j * 0.04, 0.03, 0.196, g); b.rotation.x = Math.PI / 2; }
+    [[-0.13, -0.15], [0.13, -0.15], [-0.13, 0.15], [0.13, 0.15]].forEach(function (p) { cyl(0.012, 0.012, 0.008, mat(0x111114, 0.8), p[0], -0.004 + 0.004, p[1], g); });
     g.position.set(0.8, T, -0.17); scene.add(g); tag(g, 'Projets académiques', '#academiques');
     // alimentation de labo posée dessus
     var p = new THREE.Group();
-    box(0.22, 0.09, 0.3, mat(0x2e333b, 0.5), 0, 0.045, 0, p);
-    put(new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.0375), screenMat(psuTex())), -0.04, 0.056, 0.1505, p);
-    var a = cyl(0.007, 0.007, 0.012, mat(0xd33a30, 0.4, 0.4), 0.05, 0.022, 0.155, p); a.rotation.x = Math.PI / 2;
-    var c = cyl(0.007, 0.007, 0.012, mat(0x111111, 0.4, 0.4), 0.075, 0.022, 0.155, p); c.rotation.x = Math.PI / 2;
+    rbox(0.22, 0.09, 0.3, 0.008, mat(0x2e333b, 0.5), 0, 0.045, 0, p);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.0375), screenMat(psuTex())), -0.04, 0.056, 0.1515, p);
+    for (var k = 0; k < 2; k++) { var kn = cyl(0.011, 0.011, 0.012, met, -0.06 + k * 0.05, 0.022, 0.155, p); kn.rotation.x = Math.PI / 2; }
+    var a = cyl(0.007, 0.007, 0.012, mat(0xd33a30, 0.4, 0.4), 0.05, 0.03, 0.156, p); a.rotation.x = Math.PI / 2;
+    var c = cyl(0.007, 0.007, 0.012, mat(0x111111, 0.4, 0.4), 0.075, 0.03, 0.156, p); c.rotation.x = Math.PI / 2;
     p.position.set(0.8, T + 0.16, -0.17); scene.add(p);
+    cable([[0.9, T + 0.2, -0.32], [0.95, T + 0.1, -0.4], [0.95, T - 0.2, -0.42]], 0.003, mat(0x0c0c0e, 0.7));
   }
   function breadboardAndEsp() {
     var g = new THREE.Group();
-    box(0.17, 0.01, 0.07, mat(0xe9e9e4, 0.7), 0, 0.005, 0, g);
+    rbox(0.17, 0.07, 0.01, 0.003, mat(0xe9e9e4, 0.7), 0, 0.005, 0, g).rotation.x = -Math.PI / 2;
     var top = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.07), new THREE.MeshStandardMaterial({ map: boardTex(), roughness: 0.7 }));
     top.rotation.x = -Math.PI / 2; top.position.y = 0.0102; g.add(top);
     box(0.045, 0.003, 0.003, mat(0xd33a30), -0.02, 0.0125, 0.008, g);
     box(0.003, 0.003, 0.03, mat(0x2a6fd0), 0.02, 0.0125, -0.005, g);
     box(0.05, 0.003, 0.003, mat(0xf2c230), 0.03, 0.0125, -0.018, g);
+    box(0.024, 0.004, 0.009, mat(0x111114, 0.5), 0.004, 0.0125, 0, g);
     ledMesh = cyl(0.004, 0.004, 0.008, mat(0xd33a30, 0.3, 0, { emissive: 0x551010, emissiveIntensity: 0.6 }), -0.05, 0.014, -0.01, g);
     ledMesh.userData.keep = true;
     g.position.set(0.7, T, 0.26); g.rotation.y = -0.1; scene.add(g); tag(g, 'Projets personnels', '#perso');
@@ -214,108 +295,175 @@
   }
   function solderingIron() {
     var g = new THREE.Group();
-    box(0.05, 0.016, 0.05, mat(0x30343b, 0.5, 0.3), 0, 0.008, 0, g);
+    slab(0.05, 0.05, 0.016, 0.006, mat(0x30343b, 0.5, 0.3), 0, 0.008, 0, g);
     var h = cyl(0.011, 0.011, 0.12, mat(0x1c1c1f, 0.6), -0.03, 0.03, 0, g); h.rotation.z = Math.PI / 2;
     var s = cyl(0.004, 0.004, 0.07, mat(0xb9bec6, 0.3, 0.8), 0.06, 0.03, 0, g); s.rotation.z = Math.PI / 2;
     var t = cyl(0.0006, 0.003, 0.02, mat(0xd9dde3, 0.2, 0.9), 0.105, 0.03, 0, g); t.rotation.z = -Math.PI / 2;
+    cable([[-0.09, 0.03, 0], [-0.14, 0.01, 0.03], [-0.2, 0.003, 0.06]], 0.003, mat(0x1c1c1f, 0.7), g);
     g.position.set(0.48, T, 0.3); g.rotation.y = 0.5; scene.add(g);
   }
   function lamp() {
     var g = new THREE.Group(), dark = mat(0x23262d, 0.5, 0.4);
     cyl(0.07, 0.08, 0.015, dark, 0, 0.0075, 0, g);
-    cyl(0.006, 0.006, 0.32, dark, 0, 0.175, 0, g);
-    var arm = cyl(0.006, 0.006, 0.18, dark, 0.09, 0.335, 0, g); arm.rotation.z = Math.PI / 2;
-    var shadeM = mat(0xe8e4dc, 0.6, 0, { side: THREE.DoubleSide });
-    cyl(0.02, 0.06, 0.07, shadeM, 0.18, 0.31, 0, g, 28).geometry = new THREE.CylinderGeometry(0.02, 0.06, 0.07, 28, 1, true);
+    var j2 = [0.059, 0.206, 0];
+    limb([0, 0.015, 0], j2, 0.006, dark, g); ball(0.011, dark, j2[0], j2[1], 0, g);
+    limb(j2, [0.227, 0.271, 0], 0.006, dark, g);
+    var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.06, 0.07, 28, 1, true), mat(0xe8e4dc, 0.6, 0, { side: THREE.DoubleSide }));
+    shade.position.set(0.23, 0.24, 0); g.add(shade);
     bulbMat = mat(0xfff2cf, 0.4, 0, { emissive: 0xffd9a0, emissiveIntensity: 0 });
-    ball(0.02, bulbMat, 0.18, 0.285, 0, g);
+    ball(0.02, bulbMat, 0.23, 0.225, 0, g);
     g.position.set(-0.95, T, -0.25); scene.add(g);
     lampLight = new THREE.SpotLight(0xffd9a0, 0, 4, 0.95, 0.5, 1);
-    lampLight.position.set(-0.77, T + 0.285, -0.25);
+    lampLight.position.set(-0.72, T + 0.225, -0.25);
     lampLight.target.position.set(-0.5, T, 0.05);
     lampLight.castShadow = true; lampLight.shadow.mapSize.set(1024, 1024);
     scene.add(lampLight); scene.add(lampLight.target);
   }
   function metaGlasses() {
-    var g = new THREE.Group(), black = mat(0x0c0c0e, 0.35);
-    cyl(0.035, 0.038, 0.008, mat(0x2a2d33, 0.5, 0.3), 0, 0.004, 0, g);
-    cyl(0.005, 0.005, 0.09, mat(0x2a2d33, 0.5, 0.3), 0, 0.05, 0, g);
+    var g = new THREE.Group(), black = mat(0x0c0c0e, 0.3), acrylic = mat(0xd8dbe0, 0.25, 0.1, { transparent: true, opacity: 0.6 });
+    cyl(0.035, 0.038, 0.008, acrylic, 0, 0.004, 0, g);
+    cyl(0.005, 0.005, 0.075, acrylic, 0, 0.045, 0, g);
     var f = new THREE.Group();
-    box(0.05, 0.036, 0.006, black, -0.03, 0, 0, f); box(0.05, 0.036, 0.006, black, 0.03, 0, 0, f);
-    box(0.012, 0.006, 0.006, black, 0, 0.008, 0, f);
-    box(0.004, 0.004, 0.06, black, -0.056, 0.01, -0.03, f); box(0.004, 0.004, 0.06, black, 0.056, 0.01, -0.03, f);
-    f.position.set(0, 0.11, 0.0); g.add(f);
+    [-0.03, 0.03].forEach(function (sx) {
+      var shape = rrShape(0.052, 0.038, 0.012); shape.holes.push(rrShape(0.043, 0.029, 0.008, THREE.Path));
+      var ring = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: false, curveSegments: 6 }), black);
+      ring.position.set(sx, 0, -0.003); f.add(ring);
+      var lens = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(0.043, 0.029, 0.008)), mat(0x2b3040, 0.2, 0.2, { transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+      lens.position.set(sx, 0, 0); f.add(lens);
+      limb([sx * 1.85, 0.01, 0], [sx * 1.85, 0.008, -0.1], 0.0025, black, f);
+    });
+    box(0.012, 0.005, 0.005, black, 0, 0.008, 0, f);
+    f.position.set(0, 0.115, 0.0); g.add(f);
     g.position.set(-0.88, T, 0.27); scene.add(g); tag(g, 'Contact et réseaux', '#contact');
   }
   function jinxGrenade() {
-    var g = new THREE.Group();
-    ball(0.035, mat(0x38b6e0, 0.35, 0.3), 0, 0.035, 0, g);
-    cyl(0.0375, 0.0375, 0.01, mat(0xf050a0, 0.4), 0, 0.035, 0, g);
-    cyl(0.012, 0.012, 0.014, mat(0x4a4f58, 0.4, 0.6), 0, 0.074, 0, g);
-    for (var i = 0; i < 4; i++) box(0.007, 0.01, 0.004, mat(0xffffff, 0.5), -0.0135 + i * 0.009, 0.022, 0.034, g);
+    var g = new THREE.Group(), teal = mat(0x38b6e0, 0.35, 0.25), pink = mat(0xf050a0, 0.4), white = mat(0xffffff, 0.5);
+    ball(0.035, teal, 0, 0.037, 0, g);
+    cyl(0.0372, 0.0372, 0.005, pink, 0, 0.058, 0, g);
+    box(0.044, 0.009, 0.004, mat(0x142030, 0.5), 0, 0.03, 0.033, g);
+    for (var i = 0; i < 6; i++) {
+      var up = new THREE.Mesh(new THREE.ConeGeometry(0.0033, 0.008, 6), white); up.position.set(-0.018 + i * 0.0072, 0.0335, 0.0345); up.rotation.x = Math.PI; g.add(up);
+      var dn = new THREE.Mesh(new THREE.ConeGeometry(0.0033, 0.008, 6), white); dn.position.set(-0.018 + i * 0.0072, 0.0265, 0.0345); g.add(dn);
+    }
+    [-0.014, 0.014].forEach(function (x) {
+      ball(0.007, white, x, 0.05, 0.03, g);
+      ball(0.0035, mat(0xff4fa8, 0.3), x, 0.05, 0.036, g);
+    });
+    var fin = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.02, 4), pink); fin.position.set(0, 0.08, -0.006); g.add(fin);
+    cyl(0.005, 0.005, 0.01, mat(0x4a4f58, 0.4, 0.6), 0, 0.077, 0.01, g);
     g.position.set(-0.64, T, 0.2); scene.add(g); grenade = g;
   }
+  function jinxPopSimple(g0) {
+    var g = g0, blue = mat(0x59c8f0, 0.45), black = mat(0x16161c, 0.5), skin = mat(0xf1d9cc, 0.55), pink = mat(0xe84a9c, 0.4);
+    slab(0.05, 0.05, 0.006, 0.006, black, 0, 0.003, 0, g);
+    rbox(0.009, 0.03, 0.009, 0.003, black, -0.009, 0.021, 0, g); rbox(0.009, 0.03, 0.009, 0.003, black, 0.009, 0.021, 0, g);
+    rbox(0.03, 0.026, 0.018, 0.006, black, 0, 0.049, 0, g);
+    box(0.031, 0.005, 0.019, pink, 0, 0.049, 0, g);
+    var head = ball(0.029, skin, 0, 0.092, 0, g); head.scale.set(1, 0.92, 0.88);
+    [-0.0115, 0.0115].forEach(function (x) {
+      var e = ball(0.0075, mat(0x111114, 0.3), x, 0.092, 0.023, g); e.scale.set(1, 1.2, 0.4);
+      ball(0.0035, mat(0xff4fa8, 0.3, 0, { emissive: 0xff4fa8, emissiveIntensity: 0.4 }), x, 0.092, 0.0265, g);
+    });
+    var cap = new THREE.Mesh(new THREE.SphereGeometry(0.0305, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), blue); cap.position.set(0, 0.1, -0.001); g.add(cap);
+    [-1, 1].forEach(function (s) {
+      var c = new THREE.CatmullRomCurve3([new THREE.Vector3(0.027 * s, 0.098, 0), new THREE.Vector3(0.036 * s, 0.07, 0.004), new THREE.Vector3(0.034 * s, 0.04, 0.012), new THREE.Vector3(0.04 * s, 0.015, 0.008), new THREE.Vector3(0.036 * s, 0.006, 0.016)]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.0052, 8, false), blue));
+    });
+  }
+  function decode(s, T) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); }
+  function loadPop(cb) {
+    if (window.POP_JINX) { cb(); return; }
+    var sc = document.createElement('script'); sc.src = 'assets/pop-jinx.js'; sc.onload = cb; sc.onerror = function () {}; document.head.appendChild(sc);
+  }
+  // Pop Jinx : vrai modèle 3D (réduit), avec la version simple en attendant son chargement
   function jinxPop() {
-    var g = new THREE.Group(), blue = mat(0x59c8f0, 0.5);
-    box(0.05, 0.008, 0.05, mat(0xf2f2f2, 0.6), 0, 0.004, 0, g);
-    cyl(0.015, 0.017, 0.04, mat(0x2b3a67, 0.6), 0, 0.028, 0, g);
-    ball(0.027, mat(0xf1d7c8, 0.6), 0, 0.075, 0, g);
-    ball(0.004, mat(0xf050a0, 0.4), -0.01, 0.076, 0.025, g); ball(0.004, mat(0xf050a0, 0.4), 0.01, 0.076, 0.025, g);
-    cyl(0.004, 0.004, 0.1, blue, -0.03, 0.04, 0.0, g); cyl(0.004, 0.004, 0.1, blue, 0.03, 0.04, 0.0, g);
-    g.position.set(-0.78, T, -0.02); scene.add(g);
+    var holder = new THREE.Group();
+    holder.position.set(-0.78, T, -0.02); scene.add(holder);
+    jinxPopSimple(holder);
+    loadPop(function () {
+      if (!window.POP_JINX || !scene) return;
+      var d = window.POP_JINX, geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(decode(d.p, Float32Array), 3));
+      geo.setIndex(new THREE.BufferAttribute(decode(d.i, Uint16Array), 1));
+      geo.setAttribute('color', new THREE.BufferAttribute(decode(d.c, Uint8Array), 3, true));
+      geo.computeVertexNormals();
+      var k = 0.12 / 1.735, mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 }));
+      mesh.scale.setScalar(k); mesh.position.set(0.005 * k, 0.827 * k + 0.004, 0.016 * k);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      var base = cyl(0.045, 0.045, 0.004, mat(0x16161c, 0.5), 0, 0.002, 0, null, 32); base.castShadow = base.receiveShadow = true;
+      while (holder.children.length) holder.remove(holder.children[0]);
+      holder.add(base); holder.add(mesh); holder.rotation.y = 0.45;
+      render();
+    });
   }
 
-  /* ---------- étagère avec les modèles de projets ---------- */
+  /* ---------- étagère avec les modèles de projets (d'après les photos du site) ---------- */
   function shelf() {
-    var wood = mat(0x7a5230, 0.7), Y = 1.55;
-    box(1.3, 0.025, 0.2, wood, -0.25, Y, -0.35, scene);
+    var wood = mat(0x7a5230, 0.7), Y = 1.55, base = Y + 0.0125;
+    slab(1.3, 0.2, 0.025, 0.006, wood, -0.25, Y, -0.35, scene);
     box(0.02, 0.07, 0.15, mat(0x2a2d33, 0.5, 0.4), -0.8, Y - 0.045, -0.36, scene);
     box(0.02, 0.07, 0.15, mat(0x2a2d33, 0.5, 0.4), 0.3, Y - 0.045, -0.36, scene);
-    var base = Y + 0.0125;
+    var white = mat(0xf2f2f0, 0.5), black = mat(0x16181d, 0.5), metal = mat(0xb9bec6, 0.3, 0.8);
 
-    var bot = new THREE.Group();   // oscillo bot : robot suiveur de ligne
-    box(0.1, 0.025, 0.13, mat(0x16181d, 0.5), 0, 0.03, 0, bot);
-    box(0.09, 0.008, 0.012, mat(0xd33a30, 0.5), 0, 0.02, 0.07, bot);
-    var w1 = cyl(0.02, 0.02, 0.012, mat(0x0a0a0a, 0.8), -0.056, 0.02, -0.03, bot), w2 = cyl(0.02, 0.02, 0.012, mat(0x0a0a0a, 0.8), 0.056, 0.02, -0.03, bot);
-    w1.rotation.z = w2.rotation.z = Math.PI / 2;
-    box(0.04, 0.012, 0.05, mat(0x2a6fd0, 0.5), 0, 0.05, -0.01, bot);
+    // oscillo bot : corps blanc arrondi, Arduino Mega, batterie, LED rouges, écran LCD sur support gris
+    var bot = new THREE.Group();
+    slab(0.11, 0.13, 0.03, 0.03, white, 0, 0.015, 0, bot);
+    slab(0.085, 0.09, 0.004, 0.006, black, 0, 0.032, -0.005, bot);
+    slab(0.07, 0.034, 0.004, 0.002, mat(0x0b7d8a, 0.5), 0.004, 0.036, -0.012, bot);
+    box(0.014, 0.004, 0.006, black, -0.012, 0.0405, -0.012, bot); box(0.02, 0.004, 0.012, mat(0x9aa0a8, 0.4, 0.6), 0.02, 0.0405, -0.012, bot);
+    box(0.034, 0.024, 0.026, mat(0x15181c, 0.6), -0.02, 0.046, 0.024, bot);
+    for (var l = 0; l < 6; l++) cyl(0.003, 0.003, 0.008, mat(0xd33a30, 0.3, 0, { emissive: 0x551010, emissiveIntensity: 0.5 }), -0.06, 0.03, -0.045 + l * 0.015, bot);
+    box(0.03, 0.02, 0.016, mat(0x9aa0a8, 0.5), 0.038, 0.04, 0.05, bot);
+    slab(0.04, 0.016, 0.004, 0.002, mat(0x2f9a5a, 0.5), 0.045, 0.048, 0.066, bot);
+    var wL = cyl(0.014, 0.014, 0.012, white, -0.058, 0.014, -0.02, bot), wR = cyl(0.014, 0.014, 0.012, white, 0.058, 0.014, -0.02, bot);
+    wL.rotation.z = wR.rotation.z = Math.PI / 2;
     bot.position.set(-0.72, base, -0.35); bot.scale.setScalar(1.4); scene.add(bot); tag(bot, "L'oscillo bot", '#p-cachan');
 
-    var ipod = new THREE.Group();  // iPod OK Computer Edition
-    box(0.062, 0.1, 0.012, mat(0xe4e6ea, 0.35, 0.3), 0, 0.05, 0, ipod);
-    box(0.048, 0.034, 0.002, mat(0x101820, 0.3), 0, 0.075, 0.0065, ipod);
-    var wheel = cyl(0.019, 0.019, 0.002, mat(0xc9ccd2, 0.4), 0, 0.03, 0.0065, ipod); wheel.rotation.x = Math.PI / 2;
-    var cen = cyl(0.007, 0.007, 0.003, mat(0xe4e6ea, 0.4), 0, 0.03, 0.0072, ipod); cen.rotation.x = Math.PI / 2;
-    ipod.position.set(-0.54, base, -0.35); ipod.scale.setScalar(1.4); ipod.rotation.y = 0.15; scene.add(ipod); tag(ipod, 'iPod OK Computer Edition', '#p-ipod');
+    // iPod OK Computer Edition : boîtier rectangulaire, écran couleur, 6 boutons
+    var ipod = new THREE.Group();
+    rbox(0.062, 0.1, 0.012, 0.006, mat(0xdde0e5, 0.35, 0.4), 0, 0.05, 0, ipod);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.048, 0.036), screenMat(podTex())), 0, 0.072, 0.0062, ipod);
+    for (var b = 0; b < 6; b++) { var bt = cyl(0.0058, 0.0058, 0.002, mat(0x2a2d33, 0.5), -0.015 + (b % 3) * 0.015, 0.03 - Math.floor(b / 3) * 0.015, 0.0065, ipod); bt.rotation.x = Math.PI / 2; }
+    ipod.position.set(-0.54, base, -0.35); ipod.rotation.y = 0.15; ipod.scale.setScalar(1.4); scene.add(ipod); tag(ipod, 'iPod OK Computer Edition', '#p-ipod');
 
-    var shut = new THREE.Group();  // Domostore : volet roulant
-    box(0.1, 0.012, 0.03, mat(0x30343b, 0.5), 0, 0.1, 0, shut);
-    for (var i = 0; i < 7; i++) box(0.09, 0.009, 0.014, mat(0xcfd3d8, 0.5), 0, 0.09 - i * 0.011, 0, shut);
-    box(0.008, 0.1, 0.03, mat(0x30343b, 0.5), -0.05, 0.055, 0, shut); box(0.008, 0.1, 0.03, mat(0x30343b, 0.5), 0.05, 0.055, 0, shut);
+    // Domostore : volet roulant qui se ferme selon la luminosité
+    var shut = new THREE.Group(), frameM = mat(0x30343b, 0.5), slat = mat(0xcfd3d8, 0.5);
+    box(0.11, 0.02, 0.034, frameM, 0, 0.11, 0, shut);
+    box(0.008, 0.1, 0.03, frameM, -0.051, 0.055, 0, shut); box(0.008, 0.1, 0.03, frameM, 0.051, 0.055, 0, shut);
+    box(0.1, 0.006, 0.03, frameM, 0, 0.003, 0, shut);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.094, 0.09), mat(0xbfe3f5, 0.2, 0, { transparent: true, opacity: 0.45, side: THREE.DoubleSide })), 0, 0.055, -0.004, shut);
+    for (var s = 0; s < 6; s++) box(0.094, 0.009, 0.012, slat, 0, 0.098 - s * 0.0105, 0.002, shut);
+    box(0.018, 0.012, 0.006, mat(0x1d6b3a, 0.5), 0.058, 0.02, 0.014, shut);
     shut.position.set(-0.36, base, -0.35); shut.scale.setScalar(1.4); scene.add(shut); tag(shut, 'Domostore', '#p-domostore');
 
-    var thermo = new THREE.Group(); // thermomètre à afficheurs 7 segments
-    box(0.11, 0.008, 0.06, mat(0x1d6b3a, 0.5), 0, 0.012, 0, thermo);
-    for (var d = 0; d < 2; d++) {
-      box(0.03, 0.014, 0.04, mat(0x101010, 0.4), -0.022 + d * 0.036, 0.023, 0, thermo);
-      box(0.018, 0.002, 0.024, mat(0xff3b30, 0.3, 0, { emissive: 0xff3b30, emissiveIntensity: 0.7 }), -0.022 + d * 0.036, 0.031, 0, thermo);
-    }
-    thermo.position.set(-0.17, base, -0.35); thermo.scale.setScalar(1.4); scene.add(thermo); tag(thermo, 'Thermomètre numérique', '#p-thermo');
+    // thermomètre : plaque d'essai bleue, 3 bornes, afficheur à 2 chiffres
+    var thermo = new THREE.Group(), blue = mat(0x2a3a9a, 0.5);
+    rbox(0.1, 0.15, 0.008, 0.005, blue, 0, 0.075, 0, thermo);
+    box(0.085, 0.1, 0.003, mat(0xf2f2ee, 0.6), 0, 0.07, 0.0055, thermo);
+    [[-0.03, 0x111111], [0, 0xd33a30], [0.03, 0x2fb36a]].forEach(function (p) { var po = cyl(0.0055, 0.0055, 0.008, mat(p[1], 0.4, 0.3), p[0], 0.135, 0.008, thermo); po.rotation.x = Math.PI / 2; });
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.022, 0.032), mat(0xffffff, 0.5, 0, { map: segTex() })), -0.022, 0.035, 0.0075, thermo);
+    box(0.012, 0.032, 0.004, black, 0.012, 0.075, 0.0075, thermo); box(0.012, 0.022, 0.004, black, 0.012, 0.045, 0.0075, thermo); box(0.01, 0.04, 0.004, black, 0.03, 0.06, 0.0075, thermo);
+    [[0xd33a30, -0.03, 0.06], [0xf2c230, 0.0, 0.052], [0xf08a2a, 0.022, 0.092], [0x2a6fd0, -0.012, 0.085], [0x2fb36a, 0.035, 0.03]].forEach(function (w) { box(0.026, 0.002, 0.002, mat(w[0], 0.6), w[1], w[2], 0.0085, thermo).rotation.z = 0.5; });
+    thermo.position.set(-0.17, base, -0.35); thermo.rotation.x = -0.2; thermo.scale.setScalar(1.4); scene.add(thermo); tag(thermo, 'Thermomètre numérique', '#p-thermo');
 
-    var esc = new THREE.Group();   // Escape Race : robot à deux capteurs à ultrasons
-    box(0.1, 0.02, 0.13, mat(0xb98a54, 0.7), 0, 0.03, 0, esc);
-    for (var s = 0; s < 2; s++) {
-      var eye = cyl(0.014, 0.014, 0.012, mat(0xcfd3d8, 0.3, 0.6), -0.026 + s * 0.052, 0.05, 0.07, esc); eye.rotation.x = Math.PI / 2;
-    }
-    var w3 = cyl(0.018, 0.018, 0.012, mat(0x0a0a0a, 0.8), -0.056, 0.018, -0.03, esc), w4 = cyl(0.018, 0.018, 0.012, mat(0x0a0a0a, 0.8), 0.056, 0.018, -0.03, esc);
-    w3.rotation.z = w4.rotation.z = Math.PI / 2;
+    // Escape Race : petit robot blanc, 4 roues, capteurs à ultrasons à l'avant
+    var esc = new THREE.Group();
+    slab(0.07, 0.11, 0.03, 0.01, white, 0, 0.032, 0, esc);
+    [[-0.045, -0.035], [0.045, -0.035], [-0.045, 0.035], [0.045, 0.035]].forEach(function (p) {
+      var w = cyl(0.02, 0.02, 0.014, black, p[0], 0.02, p[1], esc); w.rotation.z = Math.PI / 2;
+      var hub = cyl(0.008, 0.008, 0.0145, mat(0xd33a30, 0.5), p[0], 0.02, p[1], esc); hub.rotation.z = Math.PI / 2;
+    });
+    box(0.05, 0.02, 0.004, mat(0x1d5fb0, 0.5), 0, 0.048, 0.056, esc);
+    [-0.014, 0.014].forEach(function (x) { var e = cyl(0.0085, 0.0085, 0.012, metal, x, 0.048, 0.062, esc); e.rotation.x = Math.PI / 2; var d = cyl(0.005, 0.005, 0.002, black, x, 0.048, 0.0685, esc); d.rotation.x = Math.PI / 2; });
     esc.position.set(0.02, base, -0.35); esc.scale.setScalar(1.4); scene.add(esc); tag(esc, 'Escape Race', '#p-escape');
 
-    var us = new THREE.Group();    // mesure de distance par ultrasons
-    box(0.1, 0.006, 0.06, mat(0x1d6b3a, 0.5), 0, 0.008, 0, us);
-    for (var u = 0; u < 2; u++) {
-      var tr = cyl(0.012, 0.012, 0.012, mat(0xc9ccd2, 0.3, 0.7), -0.026 + u * 0.052, 0.02, 0, us); tr.rotation.x = Math.PI / 2;
-    }
+    // mesure de distance par ultrasons : carte verte, deux transducteurs 40 kHz, NE555
+    var us = new THREE.Group();
+    slab(0.1, 0.06, 0.004, 0.003, mat(0x1d6b3a, 0.5), 0, 0.008, 0, us);
+    [-0.026, 0.026].forEach(function (x) { var t = cyl(0.0085, 0.0085, 0.012, metal, x, 0.02, 0.012, us); t.rotation.x = Math.PI / 2; var d = cyl(0.005, 0.005, 0.002, black, x, 0.02, 0.0185, us); d.rotation.x = Math.PI / 2; });
+    box(0.012, 0.004, 0.009, black, 0, 0.012, -0.012, us);
+    for (var r = 0; r < 4; r++) box(0.006, 0.002, 0.002, mat(0xd9c28a, 0.6), -0.03 + r * 0.02, 0.011, -0.022, us);
+    box(0.012, 0.006, 0.006, mat(0x9aa0a8, 0.4, 0.6), 0.04, 0.013, -0.015, us);
     us.position.set(0.2, base, -0.35); us.scale.setScalar(1.4); scene.add(us); tag(us, 'Mesure de distance par ultrasons', '#p-ultrason');
   }
 
