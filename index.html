@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
@@ -104,8 +104,8 @@
   <h2 class="title">Projets académiques</h2>
   <p class="lead">Mes SAÉ (situations d'apprentissage et d'évaluation) et mes projets de BUT 1 et de BUT 2. Cliquez sur un projet pour voir sa fiche complète.</p>
 
-  <p class="group-title">BUT 2 · Semestre 3</p>
-  <div class="grid">
+  <p class="group-title">BUT 2</p>
+  <div class="grid deux">
     <a class="card" href="#p-ultrason">
       <div class="thumb"><img src="assets/img/sae302-boitier-face.jpg" alt="Boîtier imprimé en 3D avec le capteur à ultrasons en façade"></div>
       <div class="body"><h3>Mesure de distance par ultrasons</h3><p>SAÉ 3.02 : du capteur à ultrasons jusqu'à une page web, avec un microcontrôleur et une Raspberry Pi.</p>
@@ -118,17 +118,13 @@
     </a>
   </div>
 
-  <p class="group-title">BUT 1 · Semestre 2</p>
+  <p class="group-title">BUT 1</p>
   <div class="grid">
     <a class="card" href="#p-cachan">
       <div class="thumb"><img src="assets/img/oscillo-bot.jpg" alt="L'oscillo bot vu de dessus"></div>
       <div class="body"><h3>L'oscillo bot · Concours de Cachan</h3><p>Robot suiveur de ligne en équipe de 3, régulation PID et séquenceur de missions.</p>
       <div class="tags"><span class="tag sw">7e / 38</span><span class="tag hw">Arduino Mega</span><span class="tag sw">PID</span></div></div>
     </a>
-  </div>
-
-  <p class="group-title">BUT 1 · Semestre 1</p>
-  <div class="grid">
     <a class="card" href="#p-escape">
       <div class="thumb"><img src="assets/img/escape-finale-robots.jpg" alt="Les robots de l'Escape Race"></div>
       <div class="body"><h3>Escape Race</h3><p>Robot autonome qui évite les obstacles grâce à deux capteurs à ultrasons.</p>
@@ -172,17 +168,12 @@
 
   <div class="section tir">
     <h3>Tir à l'arc : compétiteur et encadrant fédéral · AS Poissy Tir à l'arc</h3>
+    <p>9 ans de pratique en compétition, à l'arc classique.</p>
     <div class="palmares">
       <div class="win"><b>Champion des Yvelines</b><span>Beursault U21, avril 2026</span></div>
       <div class="win"><b>1er U21</b><span>Championnat régional universitaire, décembre 2025</span></div>
-      <div><b>9 ans</b><span>de pratique en compétition, arc classique</span></div>
+      <div class="win"><b>16 podiums</b><span>sur 24 compétitions en 3 saisons, dont 4 victoires</span></div>
       <div><b>Encadrant fédéral</b><span>Diplômé FFTA, bénévole depuis septembre 2025</span></div>
-    </div>
-    <p class="geii-title">En compétition, sur 3 saisons</p>
-    <div class="palmares">
-      <div class="win"><b>16 podiums</b><span>sur 24 compétitions</span></div>
-      <div class="win"><b>4 victoires</b><span>dont le championnat régional universitaire</span></div>
-      <div><b>205e français</b><span>au classement national U21 à 18 m, saison 2026</span></div>
     </div>
     <div class="progression">
       <p class="geii-title">Ma progression au classement national U21, 18 m arc classique</p>
@@ -190,7 +181,7 @@
         <tr><th>Saison</th><th>Classement national U21</th></tr>
         <tr><td>2024</td><td>340e</td></tr>
         <tr><td>2025</td><td>265e</td></tr>
-        <tr class="podium"><td>2026</td><td>205e</td></tr>
+        <tr class="actuel"><td>2026</td><td>205e</td></tr>
       </table>
     </div>
     <details class="resultats">
@@ -233,48 +224,29 @@
       </table>
       <p class="source">Source : résultats officiels de la FFTA.</p>
     </details>
-    <div class="gallery">
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-salle.jpg" alt="Nassim de dos, arc classique armé, en compétition en salle"><figcaption>En compétition, en salle</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-salle-2.jpg" alt="Nassim de profil en train de viser avec son arc classique"><figcaption>À la visée, en salle</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-exterieur.jpg" alt="Nassim de dos en maillot du club, en train de tirer sur un terrain extérieur"><figcaption>Au tir, en extérieur, avec le maillot du club</figcaption></figure>
+    <div class="gallery duel">
+      <figure class="large"><img loading="lazy" decoding="async" src="assets/img/tir-duel-cibles.jpg" alt="Nassim et son adversaire de dos devant les cibles, pendant un duel"><figcaption>En plein duel, championnat régional jeunes en salle, Villejuif, 7 février 2026</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="assets/img/tir-regional-2026.jpg" alt="Nassim, arc armé, à côté de son adversaire sur la ligne de tir"><figcaption>Le même duel, sur la ligne de tir</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/tir-podium-beursault.jpg" alt="Nassim sur la première marche du podium, médaille au cou"><figcaption>Championnat départemental Beursault, Hardricourt, avril 2026</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-podium-departemental.jpg" alt="Nassim sur la troisième marche du podium du championnat départemental"><figcaption>Championnat départemental jeunes, Guyancourt, janvier 2026 : 3e</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-division-departementale.jpg" alt="Remise des médailles devant les cibles, avec les archers de Poissy"><figcaption>Remise des médailles, division départementale jeunes, Hardricourt, mai 2026</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-saint-sebastien.jpg" alt="Nassim montre sa flèche dans la cible de la Saint-Sébastien 2026, à côté de la bannière de Poissy"><figcaption>La Saint-Sébastien 2026, une tradition du club</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-equipe-club.jpg" alt="Nassim avec trois archers du club en salle"><figcaption>Avec des archers du club, janvier 2026</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="assets/img/tir-espoirs-du-sport.jpg" alt="Nassim sur scène, médaille au cou, avec son diplôme Espoirs du sport"><figcaption>Espoirs du sport, récompensé par la Ville de Poissy, 11 décembre 2026</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/tir-encadrant-federal.jpg" alt="Deux encadrants fédéraux de dos devant une cible d'entraînement"><figcaption>Avec le t-shirt d'encadrant fédéral</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-longue-vue.jpg" alt="Nassim observe un archer à la longue-vue"><figcaption>Observer un archer à la longue-vue</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-jo-paris-2024.jpg" alt="Nassim avec deux membres du club dans les tribunes du tir à l'arc des Jeux olympiques de Paris 2024"><figcaption>Aux épreuves de tir à l'arc des JO de Paris 2024, avec des membres du club</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="assets/img/tir-2016-2026.jpg" alt="Montage de deux photos de Nassim au tir à l'arc, en 2016 et en 2026"><figcaption>2016 et 2026</figcaption></figure>
     </div>
-    <p>J'ai aussi écrit l'article à la une du n°16 du journal du lycée : « Target panic : le stress chez les archers ».</p>
     <p><strong>Encadrant, depuis septembre 2025 :</strong></p>
     <ul>
       <li>J'enseigne les bases techniques et les règles de sécurité du tir à l'arc à un groupe d'environ 10 archers en école de tir (niveau 1).</li>
       <li>J'encadre un groupe de plus de 10 adultes et adolescents en développement et je suis leur progression.</li>
     </ul>
-    <p><strong>Ce que ça m'apporte pour l'ingénierie :</strong> expliquer simplement quelque chose de technique, faire respecter des règles de sécurité sans exception, préparer une séance à l'avance et l'adapter en direct selon le groupe. C'est la même rigueur que pour préparer un protocole de test ou présenter un projet à l'oral.</p>
+    <p><strong>Ce que ça m'apporte pour l'ingénierie :</strong> expliquer simplement quelque chose de technique, faire respecter des règles de sécurité et adapter une séance au groupe.</p>
   </div>
 
   <div class="section">
     <h3>Rédacteur au journal du lycée, L'Arche · Lycée Charles de Gaulle, Poissy</h3>
     <p>J'ai créé et tenu la rubrique <strong>Jeux vidéo et e-sport</strong> de L'Arche, le journal du lycée, de novembre 2024 à mai 2025. J'ai signé sous mon nom ou sous mon pseudo, <strong>Kaoze</strong>.</p>
-    <ul>
-      <li><strong>N°15, novembre 2024</strong> : « Actus e-sports », une sélection de jeux vidéo pour Halloween et le jeu « Retrouverez-vous le jeu ou le personnage ? ».</li>
-      <li><strong>Hors-série n°2, décembre 2024</strong> : le jeu « Retrouverez-vous le jeu ou le personnage ? ».</li>
-      <li><strong>N°16, février 2025, spécial santé mentale</strong> : l'article à la une « Target panic : le stress chez les archers », « Actus e-sports : la France au cœur de l'e-sport mondial », « Arcane, la meilleure série de l'année 2024 ? » avec Gabriel Disler, et le jeu de l'article mal traduit avec Titouan.</li>
-      <li><strong>N°17, mai 2025</strong> : « Olympiades de SI » avec Paul-Arthur et Ethan M., accompagné d'un podcast, « L'IA, un coût de trop pour notre planète ? » avec Ethan M., « 2025, l'année bleue : l'ascension de la Karmine Corp », « First Stand : la confirmation mondiale » et le jeu « Retrouverez-vous le jeu ou le personnage ? » avec Titouan.</li>
-    </ul>
+    <p>Mes articles sont parus dans les n°15, 16 et 17 et dans le hors-série n°2. Celui sur le stress chez les archers a fait la une du n°16.</p>
     <p><strong>Ce que ça m'apporte :</strong> écrire pour un public large et tenir un rythme de publication.</p>
     <div class="gallery">
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-target-panic.jpg" alt="Page de l'article Target panic, le stress chez les archers"><figcaption>N°16 · À la une : « Target panic : le stress chez les archers »</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-esport-france.jpg" alt="Page de l'article sur la France et l'e-sport mondial"><figcaption>N°16 · « Actus e-sports : la France au cœur de l'e-sport mondial »</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-arcane.jpg" alt="Page de l'article sur la série Arcane"><figcaption>N°16 · « Arcane, la meilleure série de l'année 2024 ? », avec Gabriel Disler</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-karmine-corp.jpg" alt="Page de l'article sur la Karmine Corp"><figcaption>N°17 · « 2025, l'année bleue : l'ascension de la Karmine Corp »</figcaption></figure>
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg" alt="Page de l'article sur les Olympiades de SI"><figcaption>N°17 · « Olympiades de SI », avec Paul-Arthur et Ethan M.</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-ia.jpg" alt="Page de l'article sur le coût de l'IA pour la planète"><figcaption>N°17 · « L'IA, un coût de trop pour notre planète ? », avec Ethan M.</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-actus-esport-2024.jpg" alt="Page Actus e-sports signée Kaoze"><figcaption>N°15 · « Actus e-sports », signé Kaoze</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-jeu-kaoze.jpg" alt="Page du jeu Retrouverez-vous le jeu ou le personnage"><figcaption>N°15 · Jeu « Retrouverez-vous le jeu ou le personnage ? »</figcaption></figure>
     </div>
     <div class="links"><a class="btn primary" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?article646" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Lire le n°16 en entier</a><a class="btn" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?article658" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Lire le n°17 en entier</a><a class="btn" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?rubrique151" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Tous les numéros de L'Arche</a></div>
   </div>
