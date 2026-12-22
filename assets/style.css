@@ -51,10 +51,10 @@ body {
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-h1, h2, h3, h4, .brand { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible", sans-serif; letter-spacing: -.01em; line-height: 1.15; font-weight: 600; }
+h1, h2, h3, h4, .brand { font-family: "Barlow Semi Condensed", "Atkinson Hyperlegible", sans-serif; letter-spacing: -.01em; line-height: 1.15; font-weight: 600; }
 a { color: var(--accent); text-underline-offset: 3px; }
 img { max-width: 100%; display: block; }
-.mono, .tag { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
 /* ---------- header / nav ---------- */
 header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -157,7 +157,7 @@ a.stat { transition: border-color .15s ease-out; }
 a.stat:hover { border-color: var(--accent); }
 .palmares { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 4px 0 20px; }
 .palmares div { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; background: var(--bg); }
-.palmares b { display: block; font: 600 20px "Bricolage Grotesque", sans-serif; color: var(--ink); line-height: 1.2; }
+.palmares b { display: block; font: 600 20px "Barlow Semi Condensed", sans-serif; color: var(--ink); line-height: 1.2; }
 .palmares span { font-size: 16px; color: var(--ink-2); }
 .progression { margin: 0 0 16px; }
 .progression table { max-width: 520px; }
@@ -172,11 +172,11 @@ tr.podium td, tr.actuel td { font-weight: 700; }
 .resultats th, .resultats td:last-child { white-space: nowrap; overflow-wrap: normal; }
 .saison { font-weight: 700; font-size: 16px; margin: 16px 16px 4px !important; }
 .source { font-size: 14px; color: var(--ink-2); margin-bottom: 16px !important; }
-.stat b { display: block; font: 600 32px "Bricolage Grotesque", sans-serif; color: var(--ink); }
+.stat b { display: block; font: 600 32px "Barlow Semi Condensed", sans-serif; color: var(--ink); }
 .stat span { color: var(--ink-2); font-size: 16px; }
 
 /* ---------- cartes projets ---------- */
-.group-title { font: 600 20px/1.2 "Bricolage Grotesque", "Atkinson Hyperlegible", sans-serif; color: var(--ink); margin: 40px 0 12px; }
+.group-title { font: 600 20px/1.2 "Barlow Semi Condensed", "Atkinson Hyperlegible", sans-serif; color: var(--ink); margin: 40px 0 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
 .grid.deux { grid-template-columns: 1fr 1fr; }
 .card {
