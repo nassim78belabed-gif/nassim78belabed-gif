@@ -647,7 +647,7 @@
       var b = ghost(new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: n % 2 ? 0xf54fb8 : 0x35dfe8, transparent: true, opacity: 0, depthWrite: false })));
       b.visible = false; paint.push([b, Math.cos(an) * sp, 0.05 + rd() * 0.16, Math.abs(Math.sin(an)) * sp, 0.012 + rd() * 0.018]);
     }
-    toy(g, 'Grenade de Jinx', 1900, function (k) {
+    toy(g, 'Grenade de Jinx, modèle de jacques_3D', 1900, function (k) {
       var a = Math.min(1, k / 0.35), c = Math.max(0, (k - 0.35) / 0.65), saut = Math.min(1, c * 2.4);
       g.position.x = 0.8 + (k < 0.35 ? Math.sin(k * 260) * 0.004 * a : 0); g.position.y = y0 + 0.07 * Math.sin(saut * Math.PI);
       paint.forEach(function (p) {
@@ -656,7 +656,7 @@
       });
     });
     // vrai modèle, avec sa texture (graffitis)
-    loadModel('JINX_GRENADE', 'jinx-grenade.js?v=1', function () {
+    loadModel('JINX_GRENADE', 'jinx-grenade.js?v=2', function () {
       if (!window.JINX_GRENADE || !scene) return;
       var d = window.JINX_GRENADE, q = decode(d.p, Int16Array), v = new Float32Array(q.length), geo = new THREE.BufferGeometry(), img = new Image();
       for (var i = 0; i < q.length; i++) v[i] = q[i] * 1e-5;
