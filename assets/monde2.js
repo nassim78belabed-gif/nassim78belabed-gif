@@ -605,7 +605,7 @@
     });
     var g = new THREE.Group();
     put(new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 })), 0, 0, 0, g);
-    g.position.set(-1.08, 1.32, -0.44); scene.add(g); tag(g, 'Échange au Canada', '#accueil');
+    g.position.set(-1.08, 1.32, -0.44); scene.add(g); tag(g, 'Échange au Canada', '#canada');
   }
   // médaille du tir à l'arc, accrochée à côté de la cible
   function medal() {
@@ -615,7 +615,7 @@
     var d = cyl(0.042, 0.042, 0.008, gold, 0, -0.02, 0, g, 40); d.rotation.x = Math.PI / 2;
     put(new THREE.Mesh(new THREE.TorusGeometry(0.031, 0.0025, 8, 40), gold), 0, -0.02, 0.005, g);
     ball(0.005, gold, 0, 0.125, 0, g);
-    g.position.set(0.51, 1.55, -0.435); scene.add(g); tag(g, "Champion des Yvelines (tir à l'arc)", '#experience');
+    g.position.set(0.51, 1.55, -0.435); scene.add(g); tag(g, "Champion des Yvelines (tir à l'arc)", '#medaille');
   }
 
   /* ---------- pièce, lumières ---------- */
@@ -638,9 +638,12 @@
     sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.003;
     var c = sun.shadow.camera; c.left = -1.8; c.right = 1.8; c.top = 1.8; c.bottom = -1.8; c.near = 0.5; c.far = 7;
     scene.add(sun);
+    focusL = new THREE.SpotLight(0xfff3e0, 0, 4, 0.3, 1, 1); scene.add(focusL); scene.add(focusL.target);
     glowL = new THREE.PointLight(0x7aa2ff, 0, 1.2); glowL.position.set(-0.28, T + 0.25, -0.05); scene.add(glowL);
     glowR = new THREE.PointLight(0x7aa2ff, 0, 1.2); glowR.position.set(0.28, T + 0.25, -0.05); scene.add(glowR);
   }
+  // projecteur doux sur l'objet choisi
+  var focusL, focusGoal = 0;
   function applyTheme() {
     var dark = isDark();
     scene.background = new THREE.Color(dark ? 0x0b1020 : 0xdfe9f5);
@@ -655,7 +658,7 @@
 
   /* ---------- caméra, rendu, interactions ---------- */
   var wrap = document.getElementById('world2'), panel = document.getElementById('stage-panel'), pBody = document.getElementById('sp-body'),
-      pTitle = document.getElementById('sp-title'), pOpen = document.getElementById('sp-open'), pBack = document.getElementById('sp-back');
+      pBack = document.getElementById('sp-back'), pClose = document.getElementById('sp-close'), fiche = null, spin = { az: 0, el: 0 };
   var focused = null, tween = null, view = null;
   var KEYS = ['az', 'el', 'r', 'tx', 'ty', 'tz', 'ox', 'oy'];
 
@@ -665,12 +668,23 @@
     var s = size(), aspect = s.w / s.h;
     return { az: 0.35 + yaw + (live ? Math.sin(tNow / 4000) * 0.01 : 0), el: 0.2 + pitch, r: 2.35 * Math.min(2.6, Math.max(1, 1.3 / aspect)), tx: -0.05, ty: 1.0, tz: -0.1, ox: 0, oy: 0 };
   }
-  // vue rapprochée d'un objet : il se place à gauche (ordinateur) ou en haut (mobile), la fenêtre occupe le reste
+  // angle de vue (gauche-droite, haut-bas) et place prise à l'écran, objet par objet
+  var VUES = {
+    '#academiques': [-0.3, 0.16, 0.62], '#perso': [0.25, 0.62, 0.7], '#cv': [0.12, 0.08, 0.72], '#contact': [0.35, 0.12, 0.55],
+    '#experience': [-0.22, 0.04, 0.72], '#medaille': [0.2, 0.05, 0.6], '#canada': [0.25, 0.03, 0.72],
+    '#p-ultrason': [0.3, 0.3, 0.6], '#p-bip': [-0.3, 0.1, 0.66], '#p-cachan': [0.35, 0.34, 0.6], '#p-escape': [0.3, 0.2, 0.6],
+    '#p-thermo': [0.15, 0.06, 0.66], '#p-ipod': [0.25, 0.06, 0.6], '#p-domostore': [-0.2, 0.08, 0.66]
+  };
+  // vue rapprochée : l'objet est centré dans la place que la fenêtre laisse libre, et remplit cette place
   function focusView(g) {
     var s = size(), box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), d = box.getSize(new THREE.Vector3());
-    var big = Math.max(d.x, d.y, d.z), wide = s.w > 760;
-    var pw = wide ? Math.min(560, s.w * 0.5) : 0, ph = wide ? 0 : s.h * 0.55;
-    return { az: 0.15, el: 0.12, r: Math.max(0.8, big * 3.2), tx: c.x, ty: c.y, tz: c.z, ox: pw / 2, oy: ph / 2 };
+    var v = VUES[g.userData.href] || [0.15, 0.12, 0.6], wide = s.w > 760;
+    var pw = wide ? panel.offsetWidth + 16 : 0, ph = wide ? 0 : panel.offsetHeight;
+    var fw = s.w - pw, fh = s.h - ph, k = s.h / (2 * Math.tan(camera.fov * Math.PI / 360));
+    var r = k * Math.max(d.x / (fw * v[2]), (d.y + d.z * Math.sin(v[1])) / (fh * v[2])) + d.z / 2;
+    focusL.position.set(c.x - 0.35, c.y + 0.55, c.z + 1.3); focusL.target.position.copy(c);
+    focusL.angle = Math.min(0.6, Math.max(0.16, Math.atan(Math.max(d.x, d.y) * 1.2 / 1.45)));
+    return { az: v[0] + spin.az, el: v[1] + spin.el, r: Math.max(0.5, r), tx: c.x, ty: c.y, tz: c.z, ox: pw / 2, oy: ph / 2 };
   }
   function goTo(to) {
     tween = { from: view ? copy(view) : defaultView(), to: to, t0: null, dur: 800 };
@@ -709,6 +723,8 @@
       if (k >= 1) tween = null;
     }
     if (live) animate(now);
+    focusGoal = focused ? (isDark() ? 0.75 : 0.25) : 0;
+    focusL.intensity = live ? focusL.intensity + (focusGoal - focusL.intensity) * 0.12 : focusGoal;
     placeCamera(); renderer.render(scene, camera);
     if (tween || live) raf = requestAnimationFrame(loop);
   }
@@ -721,23 +737,66 @@
     render();
   }
 
-  /* ---------- la fenêtre : on réutilise le contenu des pages du portfolio ---------- */
+  /* ---------- la fenêtre : fiches courtes écrites dans assets/fiches3d.js ---------- */
+  function el(name, cls, text, parent) {
+    var n = document.createElement(name); if (cls) n.className = cls;
+    if (text) n.textContent = text.replace(/ ([:;?!»%€])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); // pas de « : » seul en début de ligne
+    if (parent) parent.appendChild(n); return n;
+  }
+  function lien(href, text, cls, parent) {
+    var a = el('a', cls, text, parent); a.href = href;
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function photo(src, alt, parent) { var i = el('img', '', '', parent); i.src = 'assets/img/' + src; i.alt = alt; return i; }
   function fillPanel(hash) {
-    var id = hash.replace('#', ''), src = document.querySelector('.page[data-page="' + id + '"]');
-    if (!src) return false;
-    var tmp = document.createElement('div'); tmp.innerHTML = src.innerHTML;
-    Array.prototype.forEach.call(tmp.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
-    pBody.innerHTML = '';
-    while (tmp.firstChild) pBody.appendChild(tmp.firstChild);
-    pOpen.setAttribute('href', hash); panel.scrollTop = 0;
-    if (window.markTab) window.markTab(id);
+    var f = (window.FICHES3D || {})[hash.slice(1)];
+    if (!f) return false;
+    fiche = f; pBody.innerHTML = '';
+    var b = el('div', 'f3', '', pBody), n;
+    el('h2', 'title', f.titre, b);
+    el('p', 'f3-texte', f.texte, b);
+    if (f.chiffres) {
+      n = el('dl', 'f3-chiffres', '', b);
+      f.chiffres.forEach(function (c) { var d = el('div', c[2] ? 'win' : '', '', n); el('dt', '', c[1], d); el('dd', '', c[0], d); });
+    }
+    if (f.etapes) {
+      n = el('ol', 'f3-etapes', '', b);
+      f.etapes.forEach(function (e) { var li = el('li', e[2] ? 'win' : '', '', n); el('span', '', e[0], li); el('b', '', e[1], li); });
+    }
+    if (f.photo) {
+      n = el('figure', '', '', el('div', 'gallery f3-photo', '', b));
+      photo(f.photo[0], f.photo[1], n).className = f.photo[2] || ''; el('figcaption', '', f.photo[1], n);
+    }
+    if (f.liste) {
+      n = el('div', 'f3-liste', '', b);
+      f.liste.forEach(function (l) {
+        var a = lien('#' + l[0], '', '', n), t;
+        if (l[1]) photo(l[1], '', a); else el('i', '', '', a).innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+        t = el('span', '', '', a); el('b', '', l[2], t); el('small', '', l[3], t);
+      });
+    }
+    if (f.points) { n = el('ul', 'f3-points', '', b); f.points.forEach(function (p) { el('li', '', p, n); }); }
+    if (f.fiches) {
+      n = el('div', 'f3-lignes', '', b);
+      f.fiches.forEach(function (l) { var d = l[2] ? lien(l[2], '', '', n) : el('div', '', '', n); el('small', '', l[0], d); el('b', '', l[1], d); });
+    }
+    if (f.note) el('p', 'f3-note', f.note, b);
+    n = el('div', 'f3-actions', '', b);
+    if (f.action) { var a = lien(f.action[0], f.action[1], 'btn primary', n); if (f.action[2]) a.setAttribute('download', ''); }
+    if (f.page && !f.liste) lien('#' + f.page, f.page.indexOf('p-') === 0 ? 'Fiche complète' : 'Voir dans le portfolio', f.action ? 'btn' : 'btn primary', n).setAttribute('data-2d', '');
+    (f.liens || []).forEach(function (l) { lien(l[0], l[1], 'f3-lien', n); });
+    if (!n.children.length) b.removeChild(n);
+    pBack.querySelector('span').textContent = f.parent ? window.FICHES3D[f.parent].titre : 'La chambre';
+    panel.setAttribute('aria-label', f.titre); panel.scrollTop = 0;
+    if (window.markTab) window.markTab(f.tab);
     return true;
   }
   function openFocus(g) {
-    if (!fillPanel(g.userData.href)) { if (window.goPortfolio) window.goPortfolio(g.userData.href); return; }
-    pTitle.textContent = g.userData.label;
+    panel.hidden = false;
+    if (!fillPanel(g.userData.href)) { panel.hidden = true; if (window.goPortfolio) window.goPortfolio(g.userData.href); return; }
     if (hovered) { glow(hovered, false); hovered = null; }
-    tip.hidden = true; focused = g; panel.hidden = false; wrap.classList.add('has-panel');
+    tip.hidden = true; focused = g; spin.az = spin.el = 0; wrap.classList.add('has-panel');
     goTo(focusView(g));
     pBack.focus({ preventScroll: true });
   }
@@ -748,7 +807,7 @@
     else { goTo(defaultView()); if (window.markTab) window.markTab('accueil'); }
     render();
   }
-  // appelé par la barre du haut : va sur l'objet lié à la page. Renvoie false si la 3D ne marche pas.
+  // appelé par la barre du haut et par les liens du panneau : va sur l'objet lié à la page. Renvoie false s'il n'y en a pas.
   window.monde2Go = function (hash) {
     if (!inited || failed) return false;
     if (hash === '#accueil') { closeFocus(); return true; }
@@ -761,14 +820,15 @@
     var a = e.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href');
-    if (a === pOpen) { e.preventDefault(); closeFocus(true); if (window.goPortfolio) window.goPortfolio(href); return; }
+    if (a.hasAttribute('data-2d')) { e.preventDefault(); closeFocus(true); if (window.goPortfolio) window.goPortfolio(href); return; }
     if (href && href.charAt(0) === '#') {
       e.preventDefault();
-      if (href === '#accueil') closeFocus();
-      else if (fillPanel(href)) { var h = pBody.querySelector('h2'); if (h) pTitle.textContent = h.textContent; }
+      // pas d'objet pour cette fiche (FabLab) : on garde l'objet en cours
+      if (!window.monde2Go(href) && fillPanel(href) && focused) goTo(focusView(focused));
     }
   });
-  pBack.addEventListener('click', function () { closeFocus(); });
+  pBack.addEventListener('click', function () { if (fiche && fiche.parent) window.monde2Go('#' + fiche.parent); else closeFocus(); });
+  pClose.addEventListener('click', function () { closeFocus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && focused && document.getElementById('lb').hidden) closeFocus(); });
 
   function pick(ev) {
@@ -794,6 +854,9 @@
         if (down.moved && !focused && !tween) {
           yaw = Math.max(-0.55, Math.min(0.55, yaw - dx * 0.005)); pitch = Math.max(-0.1, Math.min(0.3, pitch + dy * 0.003));
           down.x = e.clientX; down.y = e.clientY; render();
+        } else if (down.moved && focused && !tween) { // on tourne un peu autour de l'objet
+          spin.az = Math.max(-0.5, Math.min(0.5, spin.az - dx * 0.006)); spin.el = Math.max(-0.05, Math.min(0.4, spin.el + dy * 0.004));
+          down.x = e.clientX; down.y = e.clientY; view = focusView(focused); render();
         }
         return;
       }
