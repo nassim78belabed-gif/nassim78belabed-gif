@@ -730,6 +730,7 @@
     pBody.innerHTML = '';
     while (tmp.firstChild) pBody.appendChild(tmp.firstChild);
     pOpen.setAttribute('href', hash); panel.scrollTop = 0;
+    if (window.markTab) window.markTab(id);
     return true;
   }
   function openFocus(g) {
@@ -743,9 +744,19 @@
   function closeFocus(instant) {
     if (!focused) return;
     focused = null; panel.hidden = true; wrap.classList.remove('has-panel');
-    if (instant) { tween = null; view = defaultView(); } else goTo(defaultView());
+    if (instant) { tween = null; view = defaultView(); }
+    else { goTo(defaultView()); if (window.markTab) window.markTab('accueil'); }
     render();
   }
+  // appelé par la barre du haut : va sur l'objet lié à la page. Renvoie false si la 3D ne marche pas.
+  window.monde2Go = function (hash) {
+    if (!inited || failed) return false;
+    if (hash === '#accueil') { closeFocus(); return true; }
+    var g = clickables.filter(function (o) { return o.userData.href === hash; })[0];
+    if (!g) return false;
+    openFocus(g);
+    return true;
+  };
   panel.addEventListener('click', function (e) {
     var a = e.target.closest('a');
     if (!a) return;

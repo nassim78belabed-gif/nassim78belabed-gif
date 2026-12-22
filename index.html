@@ -946,15 +946,20 @@
     'p-escape': 'academiques', 'p-thermo': 'academiques',
     'p-ipod': 'perso', 'p-domostore': 'perso', 'p-fablab': 'perso'
   };
-  function show() {
-    var id = (location.hash || '#accueil').slice(1);
-    if (!document.querySelector('[data-page="' + id + '"]')) id = 'accueil';
-    pages.forEach(function (p) { p.classList.toggle('show', p.dataset.page === id); });
+  // allume l'onglet de la page (ou de l'objet 3D) affichée
+  function markTab(id) {
     var tab = parentOf[id] || id;
     navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + tab); });
     var active = document.querySelector('#nav a.active');
     var nav = document.getElementById('nav');
     if (active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  }
+  window.markTab = markTab;
+  function show() {
+    var id = (location.hash || '#accueil').slice(1);
+    if (!document.querySelector('[data-page="' + id + '"]')) id = 'accueil';
+    pages.forEach(function (p) { p.classList.toggle('show', p.dataset.page === id); });
+    markTab(id);
     window.scrollTo({ top: 0, behavior: 'instant' });
     var h = document.querySelector('.page.show h2, .page.show h1');
     document.title = (id === 'accueil' ? 'Nassim Belabed' : (h ? h.textContent : 'Nassim Belabed')) + ' · Portfolio GEII';
@@ -977,11 +982,18 @@
   function setWorld(n) {
     if (n === 2) root.setAttribute('data-world', '2'); else root.removeAttribute('data-world');
     sw.setAttribute('aria-checked', n === 2 ? 'true' : 'false');
+    if (n === 2) markTab('accueil'); else show();
     try { localStorage.setItem('world', String(n)); } catch (e) {}
   }
   try { if (localStorage.getItem('world') === '2') setWorld(2); } catch (e) {}
   sw.addEventListener('click', function () { setWorld(root.getAttribute('data-world') === '2' ? 1 : 2); });
-  document.getElementById('nav').addEventListener('click', function () { setWorld(1); });
+  // barre du haut : en 3D, elle zoome sur l'objet lié au lieu de revenir au portfolio
+  document.querySelector('header .bar').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || root.getAttribute('data-world') !== '2') return;
+    if (window.monde2Go && window.monde2Go(a.getAttribute('href'))) e.preventDefault();
+    else setWorld(1);
+  });
   // visionneuse : clic sur une photo d'une galerie = plein écran
   var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'),
       lbCount = lb.querySelector('.lb-count'), list = [], cur = 0, lastFocus = null;
@@ -1043,6 +1055,6 @@
 })();
 </script>
 <script src="assets/vendor/three.min.js"></script>
-<script src="assets/monde2.js?v=2"></script>
+<script src="assets/monde2.js?v=3"></script>
 </body>
 </html>
