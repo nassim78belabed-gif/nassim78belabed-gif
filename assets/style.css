@@ -273,6 +273,7 @@ tr.podium td, tr.actuel td { font-weight: 700; }
 /* citation : la voix de quelqu'un, plus grande que le texte, avec sa source */
 .citation { margin: 20px 0; }
 .citation p { margin: 0 0 4px; font: 600 24px/1.35 "Barlow Semi Condensed", "Atkinson Hyperlegible", sans-serif; color: var(--ink); }
+.citation p + p { margin-top: 12px; }
 .citation small { display: block; color: var(--ink-2); }
 
 /* fiche courte : l'essentiel en haut, les détails repliés */
