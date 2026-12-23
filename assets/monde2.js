@@ -351,16 +351,33 @@
   }
 
   /* ---------- objets du bureau ---------- */
-  function monitor(x, ry, tex) {
-    var g = new THREE.Group(), body = mat(0x15181d, 0.45), stand = mat(0x20242b, 0.45, 0.4);
-    rbox(0.54, 0.31, 0.022, 0.008, body, 0, 0, 0, g);
-    put(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.28), screenMat(tex)), 0, 0.004, 0.0115, g);
-    box(0.006, 0.004, 0.002, mat(0x2fd06a, 0.4, 0, { emissive: 0x2fd06a, emissiveIntensity: 0.8 }), 0.24, -0.146, 0.0115, g);
-    rbox(0.05, 0.08, 0.012, 0.004, stand, 0, -0.195, -0.016, g);
-    slab(0.2, 0.15, 0.008, 0.04, stand, 0, -0.231, 0.03, g);
-    g.position.set(x, T + 0.235, -0.22); g.rotation.y = ry;
-    scene.add(g); tag(g, 'CV', '#cv');
+  var MAT_Z = -0.345;
+  function monitor(x, h, ry, tex) {
+    var g = new THREE.Group(), body = mat(0x0a0b0e, 0.5), stand = mat(0x20242b, 0.45, 0.4);
+    rbox(0.537, 0.317, 0.02, 0.005, body, 0, 0, 0, g);                         // bords fins, un peu plus larges en bas
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.53, 0.3), screenMat(tex)), 0, 0.005, 0.0105, g);
+    box(0.005, 0.0025, 0.002, mat(0x2fd06a, 0.4, 0, { emissive: 0x2fd06a, emissiveIntensity: 0.8 }), 0.25, -0.1515, 0.0105, g);
+    rbox(0.1, 0.1, 0.01, 0.006, stand, 0, 0, -0.016, g);                        // fixation VESA
+    g.position.set(x, T + h, -0.22); g.rotation.y = ry;
+    scene.add(g); tag(g, 'CV', '#cv'); monitorArm(x, T + h);
+    anim(g, 0, function (a, s) { g.rotation.y = ry + a * 0.03 * Math.sin(s * 1.1); });   // il pivote un peu sur son bras
     return g;
+  }
+  // support double, comme sur mon vrai bureau : un seul mât au milieu, un bras de chaque côté
+  function monitorPole() {
+    var black = mat(0x15181d, 0.4, 0.4);
+    cyl(0.05, 0.054, 0.012, black, 0, T + 0.006, MAT_Z, scene, 40);
+    cyl(0.0165, 0.0165, 0.45, black, 0, T + 0.225, MAT_Z, scene);
+    cyl(0.018, 0.018, 0.006, mat(0x3a4048, 0.5, 0.4), 0, T + 0.452, MAT_Z, scene);
+  }
+  function monitorArm(x, y) {
+    var c = x < 0 ? -1 : 1, black = mat(0x15181d, 0.4, 0.4), joint = mat(0x4a515b, 0.35, 0.5), e = [c * 0.17, y, MAT_Z - 0.015];
+    cyl(0.026, 0.026, 0.045, joint, 0, y, MAT_Z, scene);                       // collier serré sur le mât
+    box(0.012, 0.03, 0.03, black, 0, y, MAT_Z + 0.03, scene);                  // sa vis de serrage
+    limb([0, y, MAT_Z], e, 0.013, black, scene);
+    cyl(0.02, 0.02, 0.05, joint, e[0], y, e[2], scene);                        // coude
+    limb(e, [x, y, -0.268], 0.013, black, scene);
+    ball(0.02, joint, x, y, -0.262, scene); limb([x, y, -0.262], [x, y, -0.236], 0.012, joint, scene);
   }
   // clavier 60 % (disposition du Ducky One 2 Mini) : 5 rangées, 15 unités de large
   function keyboard() {
@@ -1267,7 +1284,7 @@
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30);
     ray = new THREE.Raycaster(); mouse = new THREE.Vector2();
     room(); lights();
-    monitor(-0.28, 0.1, pcbScreen()); monitor(0.28, -0.1, robotScreen());
+    monitorPole(); monitor(-0.325, 0.3, 0.2, pcbScreen()); monitor(0.325, 0.35, -0.2, robotScreen());
     keyboard(); mouseAndPad(); oscilloscope(); breadboardAndEsp(); solderingIron();
     lamp(); micro(); gamepad(); posters(); metaGlasses(); smartphone(); jinxGrenade(); jinxPop(); shelf(); target(); canadaFlag(); medal();
     scene.traverse(function (o) { if (o.isMesh && !o.userData.ghost) { o.castShadow = true; o.receiveShadow = true; } });

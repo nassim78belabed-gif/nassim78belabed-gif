@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
@@ -323,14 +323,31 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>La technologie mise en œuvre</h3>
-    <p>La télémétrie par ultrasons repose sur le <strong>temps de vol</strong> : on envoie une courte salve d'ultrasons et on mesure le temps qu'elle met pour arriver. Avec nos cartes, l'émetteur et le récepteur sont face à face, donc <em>t = d / v</em>, avec <em>v</em> ≈ 340&nbsp;m/s dans l'air, soit environ 2,94&nbsp;ms par mètre.</p>
-    <p>On retrouve cette technologie dans les radars de recul des voitures, la détection d'obstacles des robots et des drones, la mesure de niveau dans les cuves industrielles ou encore les sonars.</p>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> mesurer une distance avec des ultrasons et l'afficher sur une page web.</li>
+        <li><strong>Le résultat :</strong> la chaîne marche du capteur à la page web avec un module SRF04, à ±1,5&nbsp;cm près entre 5 et 190&nbsp;cm.</li>
+        <li><strong>Ce qu'on a fait à deux :</strong> les cartes émetteur et récepteur, le programme en C, le script Python, la page web et le boîtier 3D.</li>
+        <li><strong>Ce qu'il reste :</strong> un 2<sup>e</sup> étage d'amplification, pour remplacer le SRF04 par nos propres cartes.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/capteur-ultrason-connecte" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Voir le code sur GitHub</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/sae302-boitier-face.jpg" alt="Boîtier gris imprimé en 3D, avec les deux transducteurs du capteur qui dépassent de la façade"><figcaption>Le boîtier, avec le capteur à ultrasons en façade</figcaption></figure>
+    </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">2</span>Cahier des charges et objectifs</h3>
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>La technologie mise en œuvre</h3></summary>
+    <p>La télémétrie par ultrasons repose sur le <strong>temps de vol</strong> : on envoie une courte salve d'ultrasons et on mesure le temps qu'elle met pour arriver. Avec nos cartes, l'émetteur et le récepteur sont face à face, donc <em>t = d / v</em>, avec <em>v</em> ≈ 340&nbsp;m/s dans l'air, soit environ 2,94&nbsp;ms par mètre.</p>
+    <p>On retrouve cette technologie dans les radars de recul des voitures, la détection d'obstacles des robots et des drones, la mesure de niveau dans les cuves industrielles ou encore les sonars.</p>
+  </details>
+
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Cahier des charges et objectifs</h3></summary>
     <ul>
       <li>Générer un signal porteur à <strong>40&nbsp;kHz</strong>, la fréquence de résonance du transducteur MA40S4S.</li>
       <li>Émettre ce signal par <strong>salves</strong> : en émission continue, on ne peut pas savoir quand l'onde est partie, donc on ne peut pas mesurer de temps de vol.</li>
@@ -338,10 +355,10 @@
       <li>Concevoir les cartes émetteur et récepteur sous <strong>KiCad</strong>, puis les fabriquer.</li>
       <li>Rendre les livrables intermédiaires puis le rapport final.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Fonctionnement</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Fonctionnement</h3></summary>
     <p><strong>Émetteur :</strong> deux NE555 en astable, alimentés en +5&nbsp;V, avec <em>f = 1,44 / ((R<sub>A</sub> + 2R<sub>B</sub>) · C)</em>.</p>
     <ul>
       <li><strong>U1</strong> commande les salves (570&nbsp;Hz mesuré). Sa sortie va sur le RESET de U2.</li>
@@ -357,10 +374,10 @@
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/sae302-schema-emetteur.png" alt="Schéma KiCad de l'émetteur : deux NE555 et le transducteur MA40S4S"><figcaption>Schéma KiCad de l'émetteur (certaines valeurs de composants ne sont plus à jour)</figcaption></figure>
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/sae302-schema-recepteur.png" alt="Schéma KiCad du récepteur : TL082 en amplificateur et comparateur, transistor BC337"><figcaption>Schéma KiCad du récepteur (certaines valeurs de composants ne sont plus à jour)</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>La chaîne connectée</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>La chaîne connectée</h3></summary>
     <p>En parallèle de nos cartes, un module <strong>SRF04</strong> du commerce permet de tester toute la chaîne, du capteur à la page web :</p>
     <table>
       <tr><th>Étape</th><th>Ce qui se passe</th></tr>
@@ -372,16 +389,15 @@
     </table>
     <p>Le tout tient dans un <strong>boîtier imprimé en 3D</strong>, modélisé avec l'aide d'une IA puis ajusté à la main.</p>
     <div class="gallery">
-      <figure><img loading="lazy" decoding="async" src="assets/img/sae302-boitier-face.jpg" alt="Boîtier gris imprimé en 3D, avec les deux transducteurs du capteur qui dépassent de la façade"><figcaption>Le boîtier, avec le capteur à ultrasons en façade</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/sae302-boitier-dessus.jpg" alt="Intérieur du boîtier vu de dessus : Raspberry Pi en haut, carte SleepyBee en dessous, capteur en façade"><figcaption>Vu de dessus : la Raspberry Pi, la carte SleepyBee et le capteur</figcaption></figure>
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/sae302-boitier-3d.png" alt="Modèle 3D du boîtier, avec et sans son couvercle"><figcaption>Le modèle 3D du boîtier, avec et sans couvercle</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/sae302-uart.jpg" alt="Écran d'oscilloscope montrant la liaison série"><figcaption>La liaison série à l'oscilloscope, répétée toutes les 50&nbsp;ms</figcaption></figure>
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/sae302-teraterm.png" alt="Terminal TeraTerm rempli de la trame $12345"><figcaption>Test de la liaison série avec une trame fixe</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Résultats obtenus</h3></summary>
     <div class="result"><strong>La chaîne fonctionne du capteur à la page web</strong> avec le module SRF04. Après étalonnage avec une règle, l'écart est de <strong>±1,5&nbsp;cm entre 5 et 190&nbsp;cm</strong>. Nos cartes émetteur et récepteur fonctionnent aussi, mais il leur faut un 2<sup>e</sup> étage d'amplification pour remplacer le SRF04.</div>
     <p><strong>Ce qu'il reste à faire :</strong></p>
     <ul>
@@ -410,10 +426,10 @@
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/sae302-pcb-emetteur-v1.jpg" alt="Les deux faces du premier PCB émetteur, sans plan de masse"><figcaption>Premier PCB émetteur, les deux faces (sans plan de masse)</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/sae302-pcb-recepteur.jpg" alt="PCB du récepteur gravé, avec les noms Nassim Belabed et Yanni Kadir"><figcaption>PCB du récepteur</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">6</span>Compétences techniques mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">6</span>Compétences techniques mises en œuvre</h3></summary>
     <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : dimensionner les deux NE555 en astable (salves à 570&nbsp;Hz, porteuse à 40&nbsp;kHz) et l'étage de réception (gain de 47, seuil à 0,45&nbsp;V), puis saisir les schémas et router les cartes sous KiCad.</li><li><strong>Vérifier</strong> : relever à l'oscilloscope les salves et le signal reçu, mesurer l'amplitude de 1 à 14&nbsp;cm et en déduire qu'un 2<sup>e</sup> étage d'amplification est nécessaire pour atteindre 1&nbsp;m.</li></ul></div>
     <ul>
       <li>Dimensionnement de montages astables à NE555 (fréquence de la porteuse, fréquence des salves).</li>
@@ -423,16 +439,15 @@
       <li>Programmation en C d'un microcontrôleur 8 bits : timers, interruptions, liaison série.</li>
       <li>Raspberry Pi : script Python, serveur Apache et page PHP.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">7</span>Compétences transverses</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">7</span>Compétences transverses</h3></summary>
     <ul>
       <li>Respect d'un planning de livrables intermédiaires (comptes rendus et schémas rendus à chaque étape).</li>
       <li>Travail en binôme avec Yanni Kadir : on a tout fait à deux, de la conception aux mesures et à la rédaction des comptes rendus, sans se partager les tâches.</li>
     </ul>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/capteur-ultrason-connecte" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Voir le code sur GitHub</a></div>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- BIP 2026 ---------- -->
@@ -1003,6 +1018,13 @@
     if (window.monde2Go && window.monde2Go(a.getAttribute('href'))) e.preventDefault();
     else setWorld(1);
   });
+  // fiches repliées : tout ouvrir ou tout fermer d'un coup
+  document.querySelectorAll('.tout-ouvrir').forEach(function (b) {
+    var l = b.closest('.page').querySelectorAll('details.repli');
+    function ouverts() { return Array.prototype.every.call(l, function (d) { return d.open; }); }
+    b.addEventListener('click', function () { var o = !ouverts(); l.forEach(function (d) { d.open = o; }); });
+    l.forEach(function (d) { d.addEventListener('toggle', function () { b.textContent = ouverts() ? 'Tout fermer' : 'Tout ouvrir'; }); });
+  });
   // visionneuse : clic sur une photo d'une galerie = plein écran
   var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption'),
       lbCount = lb.querySelector('.lb-count'), list = [], cur = 0, lastFocus = null;
@@ -1065,6 +1087,6 @@
 </script>
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/fiches3d.js?v=4"></script>
-<script src="assets/monde2.js?v=8"></script>
+<script src="assets/monde2.js?v=9"></script>
 </body>
 </html>
