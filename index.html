@@ -1219,5 +1219,11 @@
 <script src="assets/fiches3d.js?v=4"></script>
 <script src="assets/bureau3d.js?v=1"></script>
 <script src="assets/monde2.js?v=11"></script>
+<!-- Statistiques de visite sans cookies (GoatCounter) : chaque fiche est comptée à part -->
+<script>
+  window.goatcounter = { path: function () { return "/" + (location.hash.slice(1) || "accueil"); } };
+  window.addEventListener("hashchange", function () { if (window.goatcounter.count) window.goatcounter.count(); });
+</script>
+<script data-goatcounter="https://nassimbelabed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
