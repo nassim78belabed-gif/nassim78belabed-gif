@@ -18,9 +18,9 @@ window.FICHES3D = {
     tab: 'perso', page: 'perso', titre: 'Projets personnels',
     texte: "Ce que je construis en dehors des cours. Cliquez sur un projet pour l'approcher.",
     liste: [
-      ['p-ipod', 'ipod-pcb-logique.jpg', 'iPod OK Computer Edition', 'ESP32-S3 · depuis 2026'],
+      ['p-ipod', 'maquette-ipod.jpg', 'iPod OK Computer Edition', 'ESP32-S3 · depuis 2026'],
       ['p-domostore', 'domostore-finale.jpg', 'Domostore', 'Lycée · 3e prix académique'],
-      ['p-fablab', '', "FabLab de l'IUT", 'PCB et impression 3D']
+      ['p-fablab', 'maquette-fablab.jpg', "FabLab de l'IUT", 'PCB et impression 3D']
     ]
   },
   'p-ultrason': {

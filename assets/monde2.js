@@ -301,7 +301,7 @@
       podLive.draw = function (s) {
         g.fillStyle = '#0d1522'; g.fillRect(0, 0, w, h);
         g.fillStyle = '#1d2c47'; g.fillRect(0, 0, w, 28);
-        g.fillStyle = '#e9edf3'; g.font = 'bold 16px sans-serif'; g.textBaseline = 'middle'; g.fillText('Lecture en cours', 12, 15);
+        g.fillStyle = '#e9edf3'; g.font = 'bold 16px sans-serif'; g.textBaseline = 'middle'; g.fillText('Lecture en cours', 20, 17);
         g.fillStyle = '#34415c'; g.fillRect(16, 44, 76, 76);
         g.strokeStyle = '#7aa2ff'; g.lineWidth = 5; g.beginPath(); g.arc(54, 82, 20, s * 2, s * 2 + 4.6); g.stroke();
         g.fillStyle = '#7aa2ff';
@@ -726,7 +726,7 @@
     var f = part('ipodAvant', 0xd3d8de), b = part('ipodArriere', 0xb9bfc8);
     f.rotation.y = Math.PI; f.position.set(0, 0.0656, 0.0135); g.add(f);
     b.position.set(0, 0.0656, -0.0135); g.add(b);
-    put(new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.045), screenMat(podTex())), 0, 0.099, 0.0095, g);
+    put(new THREE.Mesh(new THREE.PlaneGeometry(0.052, 0.039), screenMat(podTex())), 0, 0.1, 0.0125, g);
     hitZone(g, 0.083, 0.131, 0.027, 0.0656, 0);
   }
   function sensorBoxReal(g) {
