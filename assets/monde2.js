@@ -996,7 +996,7 @@
   function copy(v) { var o = {}; KEYS.forEach(function (k) { o[k] = v[k]; }); return o; }
   function defaultView() {
     var s = size(), aspect = s.w / s.h;
-    return { az: 0.35 + yaw + (live ? Math.sin(tNow / 4000) * 0.01 : 0), el: 0.2 + pitch, r: 2.35 * Math.min(2.6, Math.max(1, 1.3 / aspect)), tx: -0.05, ty: 1.0, tz: -0.1, ox: 0, oy: 0 };
+    return { az: 0.35 + yaw + (live ? Math.sin(tNow / 4000) * 0.01 : 0), el: 0.2 + pitch, r: 2.35 * Math.min(2.1, Math.max(1, 1.3 / aspect)), tx: -0.05, ty: 1.0, tz: -0.1, ox: 0, oy: 0 };
   }
   // angle de vue (gauche-droite, haut-bas) et place prise à l'écran, objet par objet
   var VUES = {

@@ -290,6 +290,12 @@
     <div><h4>CAO et fabrication</h4><p>Fusion 360, SolidWorks, CadQuery, impression 3D, gravure de PCB</p></div>
   </div>
 
+  <p class="group-title">Formations en ligne</p>
+  <div class="section">
+    <p><strong>Claude Code 101</strong>, Claude Academy (Anthropic) · septembre 2026<br><a href="https://academy.claude.com/verify/c43023cdd3af2f0b167e8c428ac27e1b" target="_blank" rel="noopener">Vérifier le certificat Claude Code 101</a></p>
+    <p style="margin:0"><strong>Claude 101</strong>, Claude Academy (Anthropic) · septembre 2026<br><a href="https://academy.claude.com/verify/1cea9bfdb9d62f94ad1d2ea32430078b" target="_blank" rel="noopener">Vérifier le certificat Claude 101</a></p>
+  </div>
+
   <p class="group-title">Langues</p>
   <div class="section"><p style="margin:0">Français : langue maternelle · Anglais : niveau B1</p></div>
 </section>
@@ -465,17 +471,34 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Cahier des charges et objectifs</h3>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> orienter un panneau solaire vers la lumière avec un bras robot, et piloter un onduleur 50&nbsp;Hz.</li>
+        <li><strong>Le résultat :</strong> meilleure MLI de la compétition pour l'onduleur, et 4<sup>e</sup> place en énergie récupérée par le bras.</li>
+        <li><strong>Mon rôle :</strong> Scrum Master et code Arduino.</li>
+        <li><strong>Ce que j'en retiens :</strong> le meilleur moment, c'est quand le PID a marché sur les quatre servomoteurs. Ce projet m'a confirmé que je veux travailler dans les systèmes embarqués.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/bip-solar-tracker-inverter" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Voir le code sur GitHub</a><a class="btn" href="https://youtu.be/KfVoLzdZzy4" target="_blank" rel="noopener">Voir le film du projet (2 min 29)</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/bip-suiveur.jpg" alt="Bras robot orange portant un panneau solaire, éclairé par une lampe tenue à la main"><figcaption>Le bras oriente le panneau solaire vers la lampe</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Cahier des charges et objectifs</h3></summary>
     <ul>
       <li><strong>Suiveur solaire</strong> : un bras robot Braccio porte un petit panneau solaire et l'oriente vers la lumière.</li>
       <li><strong>Onduleur</strong> : piloter avec un Arduino une carte conçue par la HEH, pour obtenir une sinusoïde de 50&nbsp;Hz en 24&nbsp;V alternatif.</li>
       <li>Mesurer la tension, le courant et la puissance du panneau, et les afficher en direct.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>Fonctionnement</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Fonctionnement</h3></summary>
     <p><strong>Le suiveur :</strong> quatre photorésistances (haut, bas, gauche, droite) disent de quel côté il y a le plus de lumière.</p>
     <ul>
       <li>Au démarrage, une <strong>calibration</strong> mesure l'écart entre les capteurs, puis le retire.</li>
@@ -485,14 +508,13 @@
     </ul>
     <p><strong>L'onduleur :</strong> on commence par un signal carré à 50&nbsp;Hz, puis on passe à une <strong>MLI sinusoïdale</strong>. Une table de 20 valeurs décrit une période, et l'Arduino change de valeur toutes les 1&nbsp;ms : 20&nbsp;×&nbsp;1&nbsp;ms = 20&nbsp;ms, donc 50&nbsp;Hz. La porteuse est à environ 7,8&nbsp;kHz.</p>
     <div class="gallery">
-      <figure><img loading="lazy" decoding="async" src="assets/img/bip-suiveur.jpg" alt="Bras robot orange portant un panneau solaire, éclairé par une lampe tenue à la main"><figcaption>Le bras oriente le panneau solaire vers la lampe</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/bip-bras.jpg" alt="Bras Braccio orange monté sur la table, relié à un Arduino"><figcaption>Le bras Braccio, relié à la carte Arduino</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/bip-sinus.jpg" alt="Écran d'oscilloscope affichant une sinusoïde"><figcaption>Le sinus en sortie de l'onduleur : une période fait environ 2 carreaux de 10&nbsp;ms, soit 50&nbsp;Hz</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Résultats obtenus</h3></summary>
     <div class="result"><strong>Meilleure MLI de la compétition</strong> pour l'onduleur, et <strong>4<sup>e</sup> place</strong> en énergie récupérée par le bras, avec 162&nbsp;mJ.</div>
     <p><strong>Problèmes rencontrés et solutions :</strong></p>
     <ul>
@@ -501,26 +523,24 @@
       <li><strong>Le bras tremblait autour de la cible</strong> : zone morte et pas maximal par boucle.</li>
       <li><strong>De l'énergie perdue pendant la compétition</strong> : la base arrivait en butée et revenait au centre, à cause de la fonction anti-blocage.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Compétences techniques mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Compétences techniques mises en œuvre</h3></summary>
     <ul>
       <li>Régulation PID sur plusieurs servomoteurs, avec réglage des gains en direct.</li>
       <li>Génération d'une MLI sinusoïdale avec un timer d'Arduino.</li>
       <li>Capteurs analogiques, bus I2C (INA219 et écran LCD), mesures à l'oscilloscope.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Compétences transverses</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Compétences transverses</h3></summary>
     <ul>
       <li>Scrum Master : 2 sprints, 13 user stories, une mêlée chaque matin et une rétrospective.</li>
       <li>Travail avec des étudiants de trois pays.</li>
     </ul>
-    <p>Ce que j'en retiens : le meilleur moment, c'est quand le PID a marché sur les quatre servomoteurs. Ce projet m'a confirmé que je veux travailler dans les systèmes embarqués.</p>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/bip-solar-tracker-inverter" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Voir le code sur GitHub</a><a class="btn" href="https://youtu.be/KfVoLzdZzy4" target="_blank" rel="noopener">Voir le film du projet (2 min 29)</a></div>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- Cachan ---------- -->
@@ -538,8 +558,25 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Cahier des charges et objectifs</h3>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> suivre une ligne et enchaîner des missions imposées, le plus vite possible.</li>
+        <li><strong>Le résultat :</strong> 11 missions validées et 7<sup>e</sup> place sur 38 équipes.</li>
+        <li><strong>Ma partie :</strong> presque toute la partie matérielle : carte Arduino, capteurs, roues.</li>
+        <li><strong>Une difficulté :</strong> un trait compté deux fois. Il n'est maintenant validé qu'après plusieurs lectures de suite.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/oscillo-bot" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Le projet sur GitHub</a><a class="btn" href="https://nassimbelabed.wixsite.com/sae-robotique" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Site web du projet</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/oscillo-bot.jpg" alt="L'oscillo bot vu de dessus, avec sa carte Arduino Mega et son câblage"><figcaption>L'oscillo bot vu de dessus, le 13 juin 2026, pendant la compétition</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Cahier des charges et objectifs</h3></summary>
     <p>Le robot doit suivre une ligne sur une piste et enchaîner des missions imposées : compter des marques au sol, s'arrêter au bon endroit, faire demi-tour, franchir des zones sans ligne, le tout le plus vite possible.</p>
     <ul>
       <li>Suivi de ligne précis à vitesse élevée.</li>
@@ -547,10 +584,10 @@
       <li>Enchaînement automatique des actions propres à chaque mission.</li>
       <li>Fonctionnement sur piste noire sur fond blanc, ou l'inverse.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>Ce que fait le robot</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Ce que fait le robot</h3></summary>
     <table>
       <tr><th>Élément</th><th>Choix</th></tr>
       <tr><td>Carte</td><td>Arduino Mega</td></tr>
@@ -560,13 +597,12 @@
     </table>
     <p>Le programme décrit chaque parcours sous forme d'une <strong>« partition »</strong> : une liste d'étapes (nombre de traits à compter, côté, action, sens de rotation, temporisation, vitesse du tronçon) que le robot exécute dans l'ordre. Ajouter une mission revient à écrire une nouvelle partition, sans toucher au cœur du programme.</p>
     <div class="gallery">
-      <figure><img loading="lazy" decoding="async" src="assets/img/oscillo-bot.jpg" alt="L'oscillo bot vu de dessus, avec sa carte Arduino Mega et son câblage"><figcaption>L'oscillo bot vu de dessus, le 13 juin 2026, pendant la compétition</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/oscillo-bot-piste.jpg" alt="L'oscillo bot posé sur une piste d'essai, au départ 2"><figcaption>Essai sur une piste d'entraînement, le 4 mai 2026</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Résultats obtenus</h3></summary>
     <div class="result"><strong>11 missions validées</strong> et <strong>7e place sur 38 équipes</strong> au classement général.</div>
     <div class="gallery">
       <figure><img loading="lazy" decoding="async" src="assets/img/cachan-salle.jpg" alt="Vue d'ensemble de la salle de compétition depuis les gradins"><figcaption>La salle de compétition</figcaption></figure>
@@ -598,10 +634,10 @@
       <li><strong>Sorties de piste</strong> : arrêt de sécurité si la ligne est perdue trop longtemps, et limitation de la correction.</li>
       <li><strong>Une version par mission</strong> : 11 versions du programme écrites du 8 au 13 juin 2026, et des réglages faits en direct sur la piste pendant la compétition.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Compétences techniques mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Compétences techniques mises en œuvre</h3></summary>
     <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : choisir et câbler la partie matérielle (carte Arduino Mega, barrette infrarouge, pont en H), et décrire chaque parcours sous forme de « partition » pour ajouter une mission sans toucher au cœur du programme.</li><li><strong>Vérifier</strong> : compter les traits de la piste avec un programme de reconnaissance, régler le PID par essais sur piste, puis valider 11 missions pendant la compétition.</li></ul></div>
     <ul>
       <li>Calibration d'une barrette de capteurs infrarouges et choix des seuils de détection.</li>
@@ -612,17 +648,16 @@
       <li><strong>Ma partie</strong> : presque toute la partie matérielle (carte Arduino, capteurs, roues), et j'ai aidé le reste de l'équipe à prendre en main ces outils. On a écrit ensemble les premiers programmes de test du robot.</li>
       <li>Essai d'un suivi du robot en Wi-Fi, abandonné parce que le Wi-Fi entrait en conflit avec la gestion des moteurs.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Compétences transverses</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Compétences transverses</h3></summary>
     <ul>
       <li><strong>Travail en équipe</strong> avec Yanni Kadir et Gerald Binet : partage du code et corrections faites ensemble.</li>
       <li><strong>Gestion de la pression</strong> : modifier et retester le programme pendant les 3 jours de compétition.</li>
       <li><strong>Communication</strong> : site web de présentation du projet avec les vidéos des missions (<a href="https://nassimbelabed.wixsite.com/sae-robotique" target="_blank" rel="noopener">voir le site</a>) et post LinkedIn. J'ai fait le site seul.</li>
     </ul>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/oscillo-bot" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Le projet sur GitHub</a><a class="btn" href="https://nassimbelabed.wixsite.com/sae-robotique" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Site web du projet</a></div>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- Escape Race ---------- -->
@@ -640,18 +675,35 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Cahier des charges et objectifs</h3>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> sortir le plus vite possible d'une zone d'obstacles, avec un robot en matériaux recyclés.</li>
+        <li><strong>Le résultat :</strong> 1<sup>er</sup> prix de l'Escape Race 2026 de l'IUT.</li>
+        <li><strong>Ma partie :</strong> toute la partie technique : conception, électronique, programmation et intégration.</li>
+        <li><strong>Les difficultés :</strong> respecter le poids imposé et trouver les bons matériaux.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/escape-race" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code du robot sur GitHub</a><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7433865373462147072/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Vidéo du projet sur LinkedIn</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/escape-finale-equipe.jpg" alt="Cinq étudiants posent avec un robot fait dans une bouteille en plastique bleue"><figcaption>Finale de l'Escape Race, 29 janvier 2026</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Cahier des charges et objectifs</h3></summary>
     <ul>
       <li>Robot entièrement autonome, sans télécommande.</li>
       <li>Structure réalisée principalement avec des matériaux recyclés.</li>
       <li>Détecter et éviter les obstacles et les murs d'un espace clos.</li>
       <li>Sortir de la zone le plus rapidement possible.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>Fonctionnement du robot</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Fonctionnement du robot</h3></summary>
     <p>Deux roues entraînées par des servomoteurs à rotation continue, deux capteurs à ultrasons (un devant, un sur le côté gauche) et une carte Arduino. Le programme tourne en boucle sur trois cas, par ordre de priorité :</p>
     <table>
       <tr><th>Situation</th><th>Réaction</th></tr>
@@ -660,14 +712,13 @@
       <tr><td>Voie libre</td><td>Les deux roues à pleine vitesse</td></tr>
     </table>
     <div class="gallery">
-      <figure><img loading="lazy" decoding="async" src="assets/img/escape-finale-equipe.jpg" alt="Cinq étudiants posent avec un robot fait dans une bouteille en plastique bleue"><figcaption>Finale de l'Escape Race, 29 janvier 2026</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/escape-finale-robots.jpg" alt="Les robots des équipes alignés au bord de l'arène, fabriqués en matériaux de récupération"><figcaption>Les robots des équipes, en matériaux de récupération</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="assets/img/escape-finale-groupe.jpg" alt="Photo de groupe des étudiants autour de l'arène de l'Escape Race"><figcaption>Les BUT GEII 1re année autour de l'arène de la finale</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Résultats obtenus</h3></summary>
     <div class="result"><strong>1er prix</strong> de l'Escape Race 2026 de l'IUT.</div>
     <p><strong>Choix techniques du programme :</strong></p>
     <ul>
@@ -680,10 +731,10 @@
       <li><strong>Respecter le poids</strong> imposé pour le robot.</li>
       <li><strong>Trouver les bons matériaux</strong> parmi les matériaux de récupération.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Compétences techniques mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Compétences techniques mises en œuvre</h3></summary>
     <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : concevoir un robot autonome avec deux servomoteurs, deux capteurs à ultrasons et une carte Arduino, en matériaux de récupération et en respectant le poids imposé.</li><li><strong>Vérifier</strong> : valider le comportement du robot en conditions réelles lors de la finale, où il a remporté le 1er prix.</li></ul></div>
     <ul>
       <li>Mesure de distance par ultrasons : impulsion de déclenchement de 10 µs, mesure de la durée de l'écho, conversion en centimètres.</li>
@@ -691,17 +742,16 @@
       <li>Programmation Arduino (C/C++).</li>
       <li><strong>Ma partie</strong> : toute la partie technique du robot, de la conception à la programmation, en passant par l'électronique et l'intégration.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Compétences transverses</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Compétences transverses</h3></summary>
     <ul>
       <li>Travail en équipe de 4, avec Abdou Ndiaye, Luc Sharawi et Gerald Binet. Je me suis occupé de la partie technique du robot.</li>
       <li>Faire avec des moyens limités : réutiliser des matériaux de récupération.</li>
       <li><span class="todo">Abdou Ndiaye & Luc Sharawi : structure mécanique et matériaux recyclés · Gerald Binet : documentation et présentation orale</span></li>
     </ul>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/escape-race" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code du robot sur GitHub</a><a class="btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7433865373462147072/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Vidéo du projet sur LinkedIn</a></div>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- Thermomètre ---------- -->
@@ -718,8 +768,24 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Cahier des charges et objectifs</h3>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> mesurer la température de 0 à 60&nbsp;°C et l'afficher sur des 7 segments, avec une pile 9&nbsp;V.</li>
+        <li><strong>Le résultat :</strong> le thermomètre fonctionne sur plaque d'essai.</li>
+        <li><strong>Une difficulté :</strong> à 0&nbsp;°C, le capteur sort déjà 2,73&nbsp;V. Un amplificateur soustracteur retire cette tension.</li>
+        <li><strong>La suite possible :</strong> un circuit imprimé, pour le rendre plus compact.</li>
+      </ul>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/thermo-prototype.jpg" alt="Prototype du thermomètre câblé sur plaque d'essai, avec l'afficheur 7 segments"><figcaption>Le prototype câblé sur plaque d'essai (Labdec), étage par étage</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Cahier des charges et objectifs</h3></summary>
     <ul>
       <li>Mesurer la température ambiante de <strong>0&nbsp;°C à 60&nbsp;°C</strong>, au degré près.</li>
       <li>Afficher la valeur de façon stable sur des afficheurs 7 segments.</li>
@@ -727,10 +793,10 @@
       <li>Produire l'analyse fonctionnelle du système.</li>
       <li>Réaliser un prototype en composants traversants.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>Fonctionnement</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Fonctionnement</h3></summary>
     <p>Le signal passe par cinq étages, du capteur jusqu'à l'affichage :</p>
     <table>
       <tr><th>Étage</th><th>Composants</th><th>Rôle</th></tr>
@@ -743,21 +809,20 @@
     <div class="gallery">
       <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/thermo-architecture.jpg" alt="Schéma bloc : mesure, amplification, conversion analogique-numérique, transcodage, affichage"><figcaption>Architecture globale, avec les tensions à 0&nbsp;°C, 23&nbsp;°C et 60&nbsp;°C</figcaption></figure>
     </div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Résultats obtenus</h3></summary>
     <div class="result"><strong>Thermomètre fonctionnel</strong>, précis et autonome sur pile 9&nbsp;V.</div>
-    <div class="gallery"><figure><img loading="lazy" decoding="async" src="assets/img/thermo-prototype.jpg" alt="Prototype du thermomètre câblé sur plaque d'essai, avec l'afficheur 7 segments"><figcaption>Le prototype câblé sur plaque d'essai (Labdec), étage par étage</figcaption></figure></div>
     <p><strong>Principale difficulté et solution :</strong></p>
     <ul>
       <li><strong>Le décalage du capteur</strong> : à 0&nbsp;°C (273,15&nbsp;K), le LM335 sort déjà 2,73&nbsp;V. Pour afficher 0, on retire cette tension avec un amplificateur soustracteur, dont la référence est fixée par une diode Zener.</li>
     </ul>
     <p><strong>Pour aller plus loin :</strong> réaliser un circuit imprimé (PCB) pour rendre le thermomètre plus compact.</p>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Compétences techniques</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Compétences techniques</h3></summary>
     <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : produire l'analyse fonctionnelle, dimensionner l'amplificateur soustracteur et les résistances de limitation, et programmer l'EEPROM qui sert de table de conversion.</li><li><strong>Vérifier</strong> : contrôler la linéarité du capteur, valider le gain de l'amplificateur par la mesure, puis tester la table de conversion et l'affichage.</li></ul></div>
     <ul>
       <li>Chaîne d'acquisition complète : capteur, conditionnement, conversion analogique-numérique, affichage.</li>
@@ -765,16 +830,16 @@
       <li>Programmation d'une mémoire EEPROM utilisée comme table de conversion.</li>
       <li>Tests du prototype : linéarité du capteur vérifiée, gain de l'amplificateur validé par la mesure, table de conversion fonctionnelle, affichage stable et lisible.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Compétences transverses</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Compétences transverses</h3></summary>
     <ul>
       <li>Montage par étapes : chaque étage câblé et testé avant de passer au suivant.</li>
       <li>Présentation du projet sous forme de diaporama.</li>
       <li><span class="todo">Binôme : un s'occupe du montage et des tests étage par étage, l'autre de l'analyse fonctionnelle, du rapport et de la présentation</span></li>
     </ul>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- iPod ---------- -->
@@ -791,24 +856,35 @@
     </div>
   </div>
 
-  <div class="gallery">
-    <figure><img loading="lazy" decoding="async" src="assets/img/ipod-prototype.jpg" alt="Écran, ESP32-S3, DAC et 6 boutons posés sur une plaque à pastilles"><figcaption>Essai de placement sur plaque à pastilles, rien n'est encore soudé</figcaption></figure>
-    <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-boitier.jpg" alt="Boîtier en deux coques généré en CadQuery"><figcaption>Boîtier en deux coques, généré par script (CadQuery) à partir des cotes des PCB</figcaption></figure>
-    <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-pcb-logique.jpg" alt="Routage du PCB de la carte logique"><figcaption>Carte logique : ESP32-S3, DAC et connecteurs vers l'écran et la façade</figcaption></figure>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> refaire un iPod Classic avec un ESP32-S3, pour environ 33&nbsp;€ de composants.</li>
+        <li><strong>Le résultat :</strong> sur plaque d'essai, il lit les MP3, affiche les pochettes et reçoit la musique par Wi-Fi.</li>
+        <li><strong>Ma partie :</strong> le câblage, le PCB et le boîtier. Le firmware est développé avec l'aide de Claude Code.</li>
+        <li><strong>Ce qu'il reste :</strong> souder le prototype, corriger le PCB, puis ajouter la batterie.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/ipod-ok-computer" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Projet complet sur GitHub</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/ipod-prototype.jpg" alt="Écran, ESP32-S3, DAC et 6 boutons posés sur une plaque à pastilles"><figcaption>Essai de placement sur plaque à pastilles, rien n'est encore soudé</figcaption></figure>
+    </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Objectifs</h3>
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Objectifs</h3></summary>
     <ul>
       <li>Lire des MP3 depuis une carte microSD avec une interface façon iPod : Artistes, Albums, Morceaux, Lecture en cours avec la pochette.</li>
       <li>Une vraie sortie audio de qualité via un DAC externe.</li>
       <li>Ajouter de la musique sans retirer la carte SD.</li>
       <li>À terme, un objet portable sur batterie, dans son propre boîtier.</li>
     </ul>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>Architecture matérielle</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>Architecture matérielle</h3></summary>
     <table>
       <tr><th>Composant</th><th>Rôle</th></tr>
       <tr><td>ESP32-S3-DevKitC-1 N16R8</td><td>Microcontrôleur, 16 Mo de flash, 8 Mo de PSRAM</td></tr>
@@ -816,10 +892,14 @@
       <tr><td>DAC PCM5102A (I2S)</td><td>Conversion numérique-analogique, sortie jack</td></tr>
       <tr><td>6 boutons poussoirs</td><td>Navigation (pull-up interne, anti-rebond logiciel)</td></tr>
     </table>
-  </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-boitier.jpg" alt="Boîtier en deux coques généré en CadQuery"><figcaption>Boîtier en deux coques, généré par script (CadQuery) à partir des cotes des PCB</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-pcb-logique.jpg" alt="Routage du PCB de la carte logique"><figcaption>Carte logique : ESP32-S3, DAC et connecteurs vers l'écran et la façade</figcaption></figure>
+    </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Résultats obtenus</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Résultats obtenus</h3></summary>
     <div class="result">Firmware fonctionnel sur plaque d'essai : navigation complète, lecture MP3 en I2S, pochettes, et <strong>transfert de musique par Wi-Fi</strong> validé sur 25 fichiers (environ 0,3 Mo/s), avec rangement automatique d'après les tags ID3.</div>
     <p><strong>Interface refaite en décembre 2026</strong>, vérifiée sur la carte :</p>
     <ul>
@@ -837,10 +917,10 @@
       <li><strong>Saturation du DAC</strong> au-delà d'un certain volume : volume plafonné.</li>
     </ul>
     <p><strong>Suite :</strong> essayer les playlists (déjà codées), souder le prototype sur plaque à pastilles, corriger le PCB avant fabrication, puis ajouter la batterie LiPo et son chargeur.</p>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Compétences mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Compétences mises en œuvre</h3></summary>
     <ul>
       <li>Bus SPI, I2S, gestion de la mémoire PSRAM sur ESP32-S3.</li>
       <li>Conception de PCB en deux cartes (logique et façade boutons) avec leurs fichiers de fabrication.</li>
@@ -848,8 +928,7 @@
       <li>Méthode de test : un programme de test par bloc (carte, SD, tags, écran, audio) avant de tout assembler. Celui des boutons est prêt, mais pas encore lancé.</li>
       <li>Autonomie, recherche de documentation, gestion de version avec Git.</li>
     </ul>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/ipod-ok-computer" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Projet complet sur GitHub</a></div>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- Domostore ---------- -->
@@ -866,8 +945,25 @@
     </div>
   </div>
 
-  <div class="section">
-    <h3><span class="n">1</span>Le besoin et les objectifs</h3>
+  <div class="section essentiel">
+    <div>
+      <h3>L'essentiel</h3>
+      <ul>
+        <li><strong>Le but :</strong> un volet roulant connecté, qui s'ouvre et se ferme selon la luminosité.</li>
+        <li><strong>Le résultat :</strong> 3<sup>e</sup> prix de la finale académique de Versailles, en mai 2025.</li>
+        <li><strong>Ma partie :</strong> seul sur l'embarqué, la domotique et les impressions 3D.</li>
+        <li><strong>À savoir :</strong> le code corrigé en 2026 n'a pas été retesté sur le matériel.</li>
+      </ul>
+      <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/domostore" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Configuration sur GitHub</a></div>
+    </div>
+    <div class="gallery">
+      <figure><img loading="lazy" decoding="async" src="assets/img/domostore-finale.jpg" alt="Remise des prix de la finale académique des Olympiades des Sciences de l'Ingénieur à CentraleSupélec"><figcaption>Remise des prix de la finale académique, CentraleSupélec, 6 mai 2025</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
+  <details class="section repli">
+    <summary><h3><span class="n">1</span>Le besoin et les objectifs</h3></summary>
     <p>Le point de départ : notre lycée est mal isolé et perd sa chaleur par ses fenêtres à simple vitrage, ce qui donne des salles trop froides ou trop chaudes. Domostore est un volet extérieur de type persienne qui doit garder la chaleur en hiver et protéger du soleil pour éviter la surchauffe.</p>
     <ul>
       <li>Réaliser un prototype en modèle réduit.</li>
@@ -877,16 +973,16 @@
       <li>Constater un gain en efficacité énergétique.</li>
     </ul>
     <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-besoin.png" alt="Diagramme du besoin du volet Domostore"><figcaption>Diagramme du besoin</figcaption></figure></div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">2</span>La conception du volet, en équipe</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">2</span>La conception du volet, en équipe</h3></summary>
     <p>Chaque latte associe de l'aluminium 5086, résistant et durable, et 2&nbsp;cm de mousse de polyuréthane rigide, très isolante&nbsp;: sa conductivité thermique est de 0,025&nbsp;W·m<sup>-1</sup>·K<sup>-1</sup>, contre 126&nbsp;W·m<sup>-1</sup>·K<sup>-1</sup> pour l'aluminium. L'équipe a vérifié la résistance d'une latte par simulation sous SolidWorks.</p>
     <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-lattes.jpg" alt="Diapositive sur la composition des lattes"><figcaption>Composition d'une latte : aluminium 5086 et mousse de polyuréthane</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-simulation-1.jpg" alt="Simulation SolidWorks de la déformation d'une latte"><figcaption>Simulation SolidWorks de la résistance d'une latte</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-simulation-2.jpg" alt="Deuxième vue de la simulation SolidWorks d'une latte"><figcaption>Simulation SolidWorks, autre vue</figcaption></figure></div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">3</span>Ma partie</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">3</span>Ma partie</h3></summary>
     <p>J'ai réalisé seul toute la partie embarquée et domotique, ainsi que les impressions 3D. J'ai aussi aidé l'équipe sur la CAO, faite sous SolidWorks. Le prototype a été fabriqué au FabLab du lycée.</p>
     <table>
       <tr><th>Élément</th><th>Choix</th></tr>
@@ -898,20 +994,19 @@
     <p>En équipe, on a aussi mesuré les pertes thermiques à la caméra thermique et comparé le coût du volet à celui des produits concurrents.</p>
     <p>Le schéma de la présentation montre l'architecture&nbsp;: l'ESP32 relié à Home Assistant, avec un accès à distance par Nabu Casa, la commande depuis un téléphone et par Alexa.</p>
     <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-architecture.jpg" alt="Schéma de l'architecture domotique : ESP32, Home Assistant, Nabu Casa, téléphone, Alexa"><figcaption>L'architecture domotique</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-schema-esp32.png" alt="Schéma électronique du montage domotique autour de l'ESP32"><figcaption>Schéma électronique du montage, autour de l'ESP32</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-camera-thermique.jpg" alt="Mesures à la caméra thermique sur les fenêtres du lycée"><figcaption>Mesures à la caméra thermique sur les fenêtres du lycée</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-equipe.jpg" alt="Diapositive Qui sommes-nous avec le rôle de chaque membre de l'équipe"><figcaption>L'équipe et le rôle de chacun</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/domostore-presentation.jpg" alt="Page de couverture de la présentation du projet Domostore"><figcaption>Couverture de la présentation du projet</figcaption></figure></div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">4</span>Résultats et améliorations</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">4</span>Résultats et améliorations</h3></summary>
     <div class="result"><strong>3e prix</strong> de la finale académique de Versailles des Olympiades des Sciences de l'Ingénieur (mai 2025, à CentraleSupélec).</div>
     <p>J'ai raconté cette journée de finale dans le n°17 du journal du lycée, avec Paul-Arthur et Ethan M. : article « Olympiades de SI », accompagné d'un podcast.</p>
-    <div class="gallery"><figure><img loading="lazy" decoding="async" src="assets/img/domostore-finale.jpg" alt="Remise des prix de la finale académique des Olympiades des Sciences de l'Ingénieur à CentraleSupélec"><figcaption>Remise des prix de la finale académique, CentraleSupélec, 6 mai 2025</figcaption></figure><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg" alt="Page de l'article Olympiades de SI dans le journal du lycée"><figcaption>L'article « Olympiades de SI », L'Arche n°17, mai 2025</figcaption></figure></div>
+    <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg" alt="Page de l'article Olympiades de SI dans le journal du lycée"><figcaption>L'article « Olympiades de SI », L'Arche n°17, mai 2025</figcaption></figure></div>
     <p>En reprenant le projet en 2026 pour le publier, la configuration a été corrigée : l'automatisme relançait le moteur toutes les minutes tant que la luminosité restait dans la même zone. Une commande n'est maintenant envoyée que si le volet n'est pas déjà dans la bonne position, et un nouvel ordre remplace proprement celui en cours.</p>
     <p>Le prototype a fonctionné lors des Olympiades en 2025. La configuration de 2026 n'a pas été retestée sur le matériel, qui a été réutilisé pour d'autres projets.</p>
-    <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/domostore" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Configuration sur GitHub</a></div>
-  </div>
+  </details>
 
-  <div class="section">
-    <h3><span class="n">5</span>Compétences mises en œuvre</h3>
+  <details class="section repli">
+    <summary><h3><span class="n">5</span>Compétences mises en œuvre</h3></summary>
     <ul>
       <li>Programmation d'un ESP32, bus I2C, commande d'un servomoteur en MLI.</li>
       <li>Domotique : ESPHome, Home Assistant.</li>
@@ -919,7 +1014,7 @@
       <li>Travail en équipe sur un projet long, avec des rôles répartis : Corentin aux schémas, Rémi à la modélisation 3D, Ihab à la caméra thermique et en soutien, moi à l'impression 3D et à l'électronique.</li>
       <li>Présentation devant trois jurys lors de la finale académique.</li>
     </ul>
-  </div>
+  </details>
 </section>
 
 <!-- ---------- FabLab ---------- -->
@@ -1088,6 +1183,6 @@
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/fiches3d.js?v=4"></script>
 <script src="assets/bureau3d.js?v=1"></script>
-<script src="assets/monde2.js?v=10"></script>
+<script src="assets/monde2.js?v=11"></script>
 </body>
 </html>
