@@ -121,9 +121,10 @@
 
   /* ---------- textures dessinées ---------- */
   // un écran animé : draw(g, w, h, s) redessine l'image à la seconde s
-  function liveScreen(draw) {
-    var o = { wait: 0 };
-    o.tex = canvasTex(512, 290, function (g, w, h) {
+  function liveScreen(draw, net) {                                             // net : 1.5 = image plus fine
+    var o = { wait: 0 }; net = net || 1;
+    o.tex = canvasTex(512 * net, 290 * net, function (g, w, h) {
+      g.scale(net, net); w = 512; h = 290;
       o.draw = function (s) { draw(g, w, h, s); };
       o.fete = function (s, i) {                                               // écran du code secret
         g.fillStyle = '#0b0f1a'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -136,37 +137,8 @@
     screens.push(o);
     return o.tex;
   }
-  // écran de gauche : un circuit imprimé qui se route tout seul
-  function pcbScreen() {
-    var tr = [], tot = 0;
-    function piste(c, p) { var L = 0; for (var i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); tr.push([c, p, L, tot]); tot += L + 25; }
-    var R = '#e0524a', B = '#5b8def', i;
-    for (i = 0; i < 6; i++) piste(R, [[218, 105 + i * 16], [190 - i * 6, 105 + i * 16], [150 - i * 2, 69 + i * 24], [96, 69 + i * 24]]);
-    for (i = 0; i < 5; i++) piste(B, [[294, 105 + i * 16], [322 + i * 6, 105 + i * 16], [350 + i * 4, 77 + i * 21], [404, 77 + i * 21]]);
-    for (i = 0; i < 4; i++) piste(R, [[230 + i * 17, 200], [230 + i * 17, 222 + i * 5], [200 + i * 34, 252]]);
-    for (i = 0; i < 4; i++) piste(B, [[230 + i * 17, 90], [230 + i * 17, 70 - i * 4], [206 + i * 34, 40]]);
-    return liveScreen(function (g, w, h, s) {
-      g.fillStyle = '#0c1a14'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b3a2b';
-      for (var x = 16; x < w; x += 16) for (var y = 16; y < h; y += 16) g.fillRect(x, y, 1.5, 1.5);
-      g.strokeStyle = '#d8c14a'; g.lineWidth = 2; g.strokeRect(40, 16, w - 80, h - 32);
-      var pos = (s % 26) * 130, fini = pos > tot, tete = null;
-      g.lineWidth = 4; g.lineJoin = g.lineCap = 'round';
-      tr.forEach(function (q) {
-        var a = q[1][0], b = q[1][q[1].length - 1], left = pos - q[3];
-        if (left < 0) { g.strokeStyle = 'rgba(200,210,225,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.lineWidth = 4; }
-        else {
-          g.strokeStyle = q[0]; g.beginPath(); g.moveTo(a[0], a[1]);
-          for (var i = 1; i < q[1].length && left > 0; i++) { var c = q[1][i - 1], d = q[1][i], L = Math.hypot(d[0] - c[0], d[1] - c[1]), k = Math.min(1, left / L); tete = [c[0] + (d[0] - c[0]) * k, c[1] + (d[1] - c[1]) * k]; g.lineTo(tete[0], tete[1]); left -= L; }
-          g.stroke();
-        }
-        g.fillStyle = '#d9a93a'; [a, b].forEach(function (p) { g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill(); });
-      });
-      g.strokeStyle = '#e9edf3'; g.lineWidth = 2; g.strokeRect(226, 98, 60, 94); g.strokeRect(74, 56, 34, 146); g.strokeRect(394, 64, 34, 110); g.strokeRect(186, 242, 132, 20); g.strokeRect(192, 30, 132, 20);
-      g.fillStyle = '#e9edf3'; g.font = '14px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('U1', 256, 146);
-      if (!fini && tete) { g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.moveTo(tete[0] - 14, tete[1]); g.lineTo(tete[0] + 14, tete[1]); g.moveTo(tete[0], tete[1] - 14); g.lineTo(tete[0], tete[1] + 14); g.stroke(); }
-      if (fini) { g.fillStyle = '#5dff9a'; g.font = 'bold 18px monospace'; g.fillText('Routage terminé', 256, 220); }
-    });
-  }
+  // écran de gauche : mon bureau d'ordinateur (dessiné dans assets/bureau3d.js)
+  function bureauScreen() { return liveScreen(window.BUREAU3D || function (g, w, h) { g.fillStyle = '#17243f'; g.fillRect(0, 0, w, h); }, 1.5); }
   // écran de droite : l'oscillo bot vu de dessus, il suit sa ligne
   function robotScreen() {
     var pts = [[70, 210], [60, 110], [120, 50], [210, 70], [240, 150], [310, 180], [350, 110], [420, 60], [460, 130], [440, 220], [350, 245], [220, 235], [140, 250]];
@@ -1284,7 +1256,7 @@
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30);
     ray = new THREE.Raycaster(); mouse = new THREE.Vector2();
     room(); lights();
-    monitorPole(); monitor(-0.325, 0.3, 0.2, pcbScreen()); monitor(0.325, 0.35, -0.2, robotScreen());
+    monitorPole(); monitor(-0.325, 0.3, 0.2, bureauScreen()); monitor(0.325, 0.35, -0.2, robotScreen());
     keyboard(); mouseAndPad(); oscilloscope(); breadboardAndEsp(); solderingIron();
     lamp(); micro(); gamepad(); posters(); metaGlasses(); smartphone(); jinxGrenade(); jinxPop(); shelf(); target(); canadaFlag(); medal();
     scene.traverse(function (o) { if (o.isMesh && !o.userData.ghost) { o.castShadow = true; o.receiveShadow = true; } });
