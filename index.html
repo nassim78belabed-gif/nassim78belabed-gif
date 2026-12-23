@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
         </ul>
       </div>
       <p>J'aime le matériel : concevoir une carte, la fabriquer, la voir fonctionner. Au FabLab de l'IUT, je réalise des PCB et des pièces imprimées en 3D. À côté, je mène des projets autour de l'ESP32 (un lecteur MP3 façon iPod) et je me forme seul à l'IA (agents, LLM).</p>
-      <p>Déjà au lycée, je disais de mon volet connecté : « Je voulais obligatoirement m'occuper de la partie domotique […] parce que plus tard je voudrais plutôt être dans le domaine de l'ingénierie, au niveau des systèmes embarqués. » (citation, podcast du journal du lycée, mai 2025) <a href="#p-domostore">Voir Domostore</a></p>
+      <div class="citation"><p>«&nbsp;Je veux aussi remercier mon père de m'avoir mis à 5 ans sur l'ordinateur. […] Mon enfance, c'était un peu de souder des câbles.&nbsp;»</p><small>Moi, au lycée, à propos de mon volet <a href="#p-domostore">Domostore</a> · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
       <div class="cta">
         <a class="btn primary" href="#academiques">Voir mes projets</a>
         <a class="btn" href="assets/cv-nassim-belabed.pdf" download>Télécharger mon CV</a>
@@ -246,8 +246,8 @@
     <p>Mes articles sont parus dans les n°15, 16 et 17 et dans le hors-série n°2. Celui sur le stress chez les archers a fait la une du n°16.</p>
     <p><strong>Ce que ça m'apporte :</strong> écrire pour un public large et tenir un rythme de publication.</p>
     <div class="gallery">
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-target-panic.jpg" alt="Page de l'article Target panic, le stress chez les archers"><figcaption>N°16 · À la une : « Target panic : le stress chez les archers »</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg?v=2" alt="Page de l'article sur les Olympiades de SI"><figcaption>N°17 · « Olympiades de SI », avec Ethan M.</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-target-panic.jpg" alt="Page de l'article Target panic, le stress chez les archers"><figcaption>N°16 · À la une : «&nbsp;Target panic : le stress chez les archers&nbsp;»</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg?v=2" alt="Page de l'article sur les Olympiades de SI"><figcaption>N°17 · «&nbsp;Olympiades de SI&nbsp;», avec Ethan M.</figcaption></figure>
     </div>
     <div class="links"><a class="btn primary" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?article646" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Lire le n°16 en entier</a><a class="btn" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?article658" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Lire le n°17 en entier</a><a class="btn" href="https://lyc-cdg-poissy.ac-versailles.fr/spip.php?rubrique151" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-8 10h16M12 2c3 3.5 3 16.5 0 20M12 2c-3 3.5-3 16.5 0 20"/></svg>Tous les numéros de L'Arche</a></div>
   </div>
@@ -255,7 +255,9 @@
   <div class="section">
     <h3>Autres engagements au lycée</h3>
     <ul>
-      <li>Olympiades de mathématiques, de la troisième à la première : « Moi qui collectionne un peu les Olympiades, j'ai fait, depuis ma troisième, toutes les Olympiades de mathématiques. » (citation, podcast du journal du lycée, mai 2025)</li>
+      <li>Olympiades de mathématiques, de la troisième à la première.
+        <div class="citation"><p>«&nbsp;Moi qui collectionne un peu les Olympiades, j'ai fait, depuis ma troisième, toutes les Olympiades de mathématiques.&nbsp;»</p><small>Moi · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+      </li>
       <li>Élu lycéen : éco-délégué et membre du conseil d'administration de la Maison des lycéens.</li>
     </ul>
   </div>
@@ -599,7 +601,7 @@
       <tr><td>Motorisation</td><td>2 moteurs à courant continu commandés en MLI par un pont en H L298N</td></tr>
       <tr><td>Commande</td><td>Régulation PID (proportionnel + dérivé) sur la position de la ligne</td></tr>
     </table>
-    <p>Le programme décrit chaque parcours sous forme d'une <strong>« partition »</strong> : une liste d'étapes (nombre de traits à compter, côté, action, sens de rotation, temporisation, vitesse du tronçon) que le robot exécute dans l'ordre. Ajouter une mission revient à écrire une nouvelle partition, sans toucher au cœur du programme.</p>
+    <p>Le programme décrit chaque parcours sous forme d'une <strong>«&nbsp;partition&nbsp;»</strong> : une liste d'étapes (nombre de traits à compter, côté, action, sens de rotation, temporisation, vitesse du tronçon) que le robot exécute dans l'ordre. Ajouter une mission revient à écrire une nouvelle partition, sans toucher au cœur du programme.</p>
     <div class="gallery">
       <figure><img loading="lazy" decoding="async" src="assets/img/oscillo-bot-piste.jpg" alt="L'oscillo bot posé sur une piste d'essai, au départ 2"><figcaption>Essai sur une piste d'entraînement, le 4 mai 2026</figcaption></figure>
     </div>
@@ -642,13 +644,13 @@
 
   <details class="section repli">
     <summary><h3><span class="n">4</span>Compétences techniques mises en œuvre</h3></summary>
-    <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : choisir et câbler la partie matérielle (carte Arduino Mega, barrette infrarouge, pont en H), et décrire chaque parcours sous forme de « partition » pour ajouter une mission sans toucher au cœur du programme.</li><li><strong>Vérifier</strong> : compter les traits de la piste avec un programme de reconnaissance, régler le PID par essais sur piste, puis valider 11 missions pendant la compétition.</li></ul></div>
+    <div class="geii"><p class="geii-title">Compétences GEII du référentiel</p><ul><li><strong>Concevoir</strong> : choisir et câbler la partie matérielle (carte Arduino Mega, barrette infrarouge, pont en H), et décrire chaque parcours sous forme de «&nbsp;partition&nbsp;» pour ajouter une mission sans toucher au cœur du programme.</li><li><strong>Vérifier</strong> : compter les traits de la piste avec un programme de reconnaissance, régler le PID par essais sur piste, puis valider 11 missions pendant la compétition.</li></ul></div>
     <ul>
       <li>Calibration d'une barrette de capteurs infrarouges et choix des seuils de détection.</li>
       <li>Réglage d'un correcteur PID par essais sur piste.</li>
       <li>Commande de moteurs à courant continu en MLI via un pont en H.</li>
       <li>Programmation en C/C++ (Arduino) avec une machine à états.</li>
-      <li>Méthode de test : un programme de « reconnaissance » pour compter les traits de la piste, puis la version de course réglée avec ce nombre.</li>
+      <li>Méthode de test : un programme de «&nbsp;reconnaissance&nbsp;» pour compter les traits de la piste, puis la version de course réglée avec ce nombre.</li>
       <li><strong>Ma partie</strong> : presque toute la partie matérielle (carte Arduino, capteurs, roues), et j'ai aidé le reste de l'équipe à prendre en main ces outils. On a écrit ensemble les premiers programmes de test du robot.</li>
       <li>Essai d'un suivi du robot en Wi-Fi, abandonné parce que le Wi-Fi entrait en conflit avec la gestion des moteurs.</li>
     </ul>
@@ -958,14 +960,10 @@
       <ul>
         <li><strong>Le but :</strong> un volet roulant connecté, qui s'ouvre et se ferme selon la luminosité.</li>
         <li><strong>Le résultat :</strong> 3<sup>e</sup> prix de la finale académique de Versailles, en mai 2025.</li>
-        <li><strong>Mon professeur de sciences de l'ingénieur, sur les résultats :</strong> « Que nous ayons pu placer […] deux équipes de Terminale sur le podium était pour nous un exploit. »</li>
         <li><strong>Ma partie :</strong> seul sur l'embarqué, la domotique et les impressions 3D.</li>
         <li><strong>À savoir :</strong> le code corrigé en 2026 n'a pas été retesté sur le matériel.</li>
-        <li><strong>Le premier essai raté, en première :</strong> « On s'est dit qu'on allait faire une batterie qui peut s'alimenter de trois sources d'énergie différentes propres. On a vu que l'idée n'était pas viable. »</li>
-        <li><strong>Le moment où ça a marché :</strong> « Je ne faisais que hurler dans ma chambre parce que ça fonctionnait. Je prenais mon Alexa, je disais “Alexa, ouvre le volet”, je voyais le moteur tourner. […] c'était pratiquement la consécration de tout mon travail. »</li>
-        <li><strong>Pourquoi j'étais content :</strong> « Ce n'est pas de la domotique sur un serveur lointain. C'est mon serveur, mon PC portable que je fais tourner avec mon propre système. »</li>
       </ul>
-      <p>Les citations viennent du podcast du journal du lycée (L'Arche n°17, mai 2025). Sauf celle de mon professeur, elles sont de moi.</p>
+      <div class="citation"><p>«&nbsp;Je ne faisais que hurler dans ma chambre parce que ça fonctionnait. Je prenais mon Alexa, je disais “Alexa, ouvre le volet”, je voyais le moteur tourner. […] c'était pratiquement la consécration de tout mon travail.&nbsp;»</p><small>Moi, le jour où le volet a obéi à ma voix · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
       <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/domostore" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Configuration sur GitHub</a></div>
     </div>
     <div class="gallery">
@@ -976,6 +974,7 @@
   <div class="replis-barre"><p class="group-title">Les détails</p><button type="button" class="btn tout-ouvrir">Tout ouvrir</button></div>
   <details class="section repli">
     <summary><h3><span class="n">1</span>Le besoin et les objectifs</h3></summary>
+    <div class="citation"><p>«&nbsp;On s'est dit qu'on allait faire une batterie qui peut s'alimenter de trois sources d'énergie différentes propres. On a vu que l'idée n'était pas viable.&nbsp;»</p><small>Moi, sur notre premier essai raté, en première · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
     <p>Le point de départ : notre lycée est mal isolé et perd sa chaleur par ses fenêtres à simple vitrage, ce qui donne des salles trop froides ou trop chaudes. Domostore est un volet extérieur de type persienne qui doit garder la chaleur en hiver et protéger du soleil pour éviter la surchauffe.</p>
     <ul>
       <li>Réaliser un prototype en modèle réduit.</li>
@@ -995,6 +994,8 @@
 
   <details class="section repli">
     <summary><h3><span class="n">3</span>Ma partie</h3></summary>
+    <div class="citation"><p>«&nbsp;Je voulais obligatoirement m'occuper de la partie domotique […] parce que plus tard je voudrais plutôt être dans le domaine de l'ingénierie, au niveau des systèmes embarqués.&nbsp;»</p><small>Moi, sur le choix de ma partie · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+    <div class="citation"><p>«&nbsp;Ce n'est pas de la domotique sur un serveur lointain. C'est mon serveur, mon PC portable que je fais tourner avec mon propre système.&nbsp;»</p><small>Moi, sur le serveur Home Assistant · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
     <p>J'ai réalisé seul toute la partie embarquée et domotique, ainsi que les impressions 3D. J'ai aussi aidé l'équipe sur la CAO, faite sous SolidWorks. Le prototype a été fabriqué au FabLab du lycée.</p>
     <table>
       <tr><th>Élément</th><th>Choix</th></tr>
@@ -1011,11 +1012,12 @@
   <details class="section repli">
     <summary><h3><span class="n">4</span>Résultats et améliorations</h3></summary>
     <div class="result"><strong>3e prix</strong> de la finale académique de Versailles des Olympiades des Sciences de l'Ingénieur (mai 2025, à CentraleSupélec).</div>
-    <p><strong>L'arrivée du premier jury :</strong> « Moi, j'ai eu un problème avec ma domotique 10 minutes avant que les jurys arrivent. […] Les jurys arrivent, rien n'est prêt. […] la table n'est pas rangée. Moi, je suis sur mon ordinateur en train de régler les problèmes. Mon camarade a réussi à improviser une introduction assez parfaite de notre projet. […] on ne stresse pas parce qu'on présente ce qu'on travaille depuis pratiquement un an, donc on sait de quoi on parle. » (citation de moi, podcast de L'Arche n°17, mai 2025)</p>
-    <p><strong>L'annonce du podium :</strong> « Je vois le nom de notre projet, je me souviens, je me suis levé, j'ai commencé à hurler parce que je n'y croyais pas. Mon camarade à côté de moi, qui était dans la même équipe, n'avait pas compris qu'on avait gagné. » (citation de moi, même podcast)</p>
-    <p><strong>Un élève d'une autre équipe du lycée :</strong> « Quand je vois que le groupe Domostore est troisième, j'étais hyper content, moi aussi je crie, j'arrête pas de crier. » (même podcast)</p>
-    <p>J'ai raconté cette journée de finale dans le n°17 du journal du lycée, avec Ethan M. : article « Olympiades de SI », accompagné d'un podcast.</p>
-    <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg?v=2" alt="Page de l'article Olympiades de SI dans le journal du lycée"><figcaption>L'article « Olympiades de SI », L'Arche n°17, mai 2025</figcaption></figure></div>
+    <div class="citation"><p>«&nbsp;Moi, j'ai eu un problème avec ma domotique 10 minutes avant que les jurys arrivent. […] Les jurys arrivent, rien n'est prêt. […] la table n'est pas rangée. Moi, je suis sur mon ordinateur en train de régler les problèmes. Mon camarade a réussi à improviser une introduction assez parfaite de notre projet. […] on ne stresse pas parce qu'on présente ce qu'on travaille depuis pratiquement un an, donc on sait de quoi on parle.&nbsp;»</p><small>Moi, sur l'arrivée du premier jury · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+    <div class="citation"><p>«&nbsp;Je vois le nom de notre projet, je me souviens, je me suis levé, j'ai commencé à hurler parce que je n'y croyais pas. Mon camarade à côté de moi, qui était dans la même équipe, n'avait pas compris qu'on avait gagné.&nbsp;»</p><small>Moi, à l'annonce du podium · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+    <div class="citation"><p>«&nbsp;Quand je vois que le groupe Domostore est troisième, j'étais hyper content, moi aussi je crie, j'arrête pas de crier.&nbsp;»</p><small>Un élève d'une autre équipe du lycée · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+    <div class="citation"><p>«&nbsp;Que nous ayons pu placer […] deux équipes de Terminale sur le podium était pour nous un exploit.&nbsp;»</p><small>Mon professeur de sciences de l'ingénieur · podcast de L'Arche, le journal du lycée, mai 2025</small></div>
+    <p>J'ai raconté cette journée de finale dans le n°17 du journal du lycée, avec Ethan M. : article «&nbsp;Olympiades de SI&nbsp;», accompagné d'un podcast.</p>
+    <div class="gallery"><figure><img loading="lazy" decoding="async" class="doc" src="assets/img/arche-olympiades-si.jpg?v=2" alt="Page de l'article Olympiades de SI dans le journal du lycée"><figcaption>L'article «&nbsp;Olympiades de SI&nbsp;», L'Arche n°17, mai 2025</figcaption></figure></div>
     <p>En reprenant le projet en 2026 pour le publier, la configuration a été corrigée : l'automatisme relançait le moteur toutes les minutes tant que la luminosité restait dans la même zone. Une commande n'est maintenant envoyée que si le volet n'est pas déjà dans la bonne position, et un nouvel ordre remplace proprement celui en cours.</p>
     <p>Le prototype a fonctionné lors des Olympiades en 2025. La configuration de 2026 n'a pas été retestée sur le matériel, qui a été réutilisé pour d'autres projets.</p>
   </details>
