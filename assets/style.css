@@ -84,6 +84,27 @@ nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
 .switch[aria-checked="true"] .led { background: #ff3b30; box-shadow: 0 0 4px #ff3b30; }
 
 /* monde 2 : atelier 3D (scène dans assets/monde2.js) */
+/* première visite : choix entre le portfolio et le bureau en 3D */
+#choix { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: auto; padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+#choix::backdrop { background: rgba(8, 12, 20, .8); }
+html:has(#choix[open]) { overflow: hidden; }
+#choix h2 { margin: 0 0 24px; font-size: 32px; }
+#choix p { margin: 24px 0 0; color: var(--ink-2); }
+.choix-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.choix-cartes button { display: flex; flex-direction: column; padding: 0 0 16px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.choix-cartes button:hover { border-color: var(--accent); }
+.choix-cartes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.choix-cartes img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.choix-cartes strong { padding: 16px 16px 4px; font: 600 24px/1.2 "Barlow Semi Condensed", "Atkinson Hyperlegible", sans-serif; }
+.choix-cartes span { padding: 0 16px; color: var(--ink-2); }
+@media (max-width: 640px) {
+  #choix { padding: 20px 16px; }
+  #choix h2 { margin-bottom: 16px; font-size: 26px; }
+  #choix p { margin-top: 16px; }
+  .choix-cartes { grid-template-columns: 1fr; gap: 12px; }
+  .choix-cartes img { aspect-ratio: 2/1; }
+}
+
 #world2 { display: none; }
 html[data-world="2"] #world2 { display: block; position: relative; height: calc(100vh - 65px); overflow: hidden; background: #0f141c; color: #e9edf3; }
 html[data-world="2"] main, html[data-world="2"] footer { display: none; }
