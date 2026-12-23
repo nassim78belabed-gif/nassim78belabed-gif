@@ -777,6 +777,7 @@
   </div>
 
   <div class="gallery">
+    <figure><img loading="lazy" decoding="async" src="assets/img/ipod-prototype.jpg" alt="Écran, ESP32-S3, DAC et 6 boutons posés sur une plaque à pastilles"><figcaption>Essai de placement sur plaque à pastilles, rien n'est encore soudé</figcaption></figure>
     <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-boitier.jpg" alt="Boîtier en deux coques généré en CadQuery"><figcaption>Boîtier en deux coques, généré par script (CadQuery) à partir des cotes des PCB</figcaption></figure>
     <figure><img loading="lazy" decoding="async" class="doc" src="assets/img/ipod-pcb-logique.jpg" alt="Routage du PCB de la carte logique"><figcaption>Carte logique : ESP32-S3, DAC et connecteurs vers l'écran et la façade</figcaption></figure>
   </div>
@@ -805,6 +806,13 @@
   <div class="section">
     <h3><span class="n">3</span>Résultats obtenus</h3>
     <div class="result">Firmware fonctionnel sur plaque d'essai : navigation complète, lecture MP3 en I2S, pochettes, et <strong>transfert de musique par Wi-Fi</strong> validé sur 25 fichiers (environ 0,3 Mo/s), avec rangement automatique d'après les tags ID3.</div>
+    <p><strong>Interface refaite en décembre 2026</strong>, vérifiée sur la carte :</p>
+    <ul>
+      <li><strong>Cover Flow</strong> : 3 pochettes affichées côte à côte.</li>
+      <li><strong>Réglages gardés en mémoire</strong> : volume, lecture aléatoire, répétition.</li>
+      <li><strong>Affichage</strong> : l'image est préparée en PSRAM et seules les zones modifiées partent à l'écran.</li>
+    </ul>
+    <p>La bibliothèque est aussi gardée en cache sur la carte SD, pour démarrer plus vite.</p>
     <p><strong>Difficultés et solutions :</strong></p>
     <ul>
       <li><strong>Écran et carte SD sur le même bus SPI</strong> : l'écran ne libérait pas sa ligne de données et bloquait la SD. Solution : ne pas câbler le MISO de l'écran et toujours relâcher une puce avant d'activer l'autre.</li>
@@ -813,7 +821,7 @@
       <li><strong>Le Wi-Fi perturbait le son</strong> : il n'est allumé que dans le menu de transfert.</li>
       <li><strong>Saturation du DAC</strong> au-delà d'un certain volume : volume plafonné.</li>
     </ul>
-    <p><strong>Suite :</strong> corriger le PCB avant fabrication, ajouter la batterie LiPo et son chargeur.</p>
+    <p><strong>Suite :</strong> essayer les playlists (déjà codées), souder le prototype sur plaque à pastilles, corriger le PCB avant fabrication, puis ajouter la batterie LiPo et son chargeur.</p>
   </div>
 
   <div class="section">
@@ -822,7 +830,7 @@
       <li>Bus SPI, I2S, gestion de la mémoire PSRAM sur ESP32-S3.</li>
       <li>Conception de PCB en deux cartes (logique et façade boutons) avec leurs fichiers de fabrication.</li>
       <li>CAO 3D d'un boîtier à partir des cotes des cartes.</li>
-      <li>Méthode de test : un programme de test dédié à chaque bloc (carte, SD, tags, écran, audio, boutons) avant de tout assembler.</li>
+      <li>Méthode de test : un programme de test par bloc (carte, SD, tags, écran, audio) avant de tout assembler. Celui des boutons est prêt, mais pas encore lancé.</li>
       <li>Autonomie, recherche de documentation, gestion de version avec Git.</li>
     </ul>
     <div class="links"><a class="btn primary" href="https://github.com/nassim78belabed-gif/ipod-ok-computer" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Projet complet sur GitHub</a></div>
@@ -1056,7 +1064,7 @@
 })();
 </script>
 <script src="assets/vendor/three.min.js"></script>
-<script src="assets/fiches3d.js?v=2"></script>
+<script src="assets/fiches3d.js?v=3"></script>
 <script src="assets/monde2.js?v=7"></script>
 </body>
 </html>

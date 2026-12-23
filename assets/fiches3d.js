@@ -76,10 +76,10 @@ window.FICHES3D = {
     tab: 'perso', parent: 'perso', page: 'p-ipod', titre: 'iPod OK Computer Edition',
     texte: 'Un iPod Classic refait de zéro : il lit des MP3 sur carte SD et affiche les pochettes.',
     chiffres: [['≈ 33 €', 'de composants'], ['2,4"', 'écran couleur'], ['ESP32-S3', 'microcontrôleur']],
-    photo: ['ipod-pcb-logique.jpg', 'La carte logique : ESP32-S3, DAC et connecteurs', 'entier'],
-    points: ["Il fonctionne sur plaque d'essai : navigation, lecture, transfert par Wi-Fi.",
+    photo: ['ipod-prototype.jpg', "Essai de placement, rien n'est encore soudé"],
+    points: ["Il fonctionne sur plaque d'essai : lecture, transfert par Wi-Fi et nouvelle interface avec Cover Flow.",
       "J'ai câblé le montage, conçu le PCB et le boîtier. Le firmware est développé avec l'aide de Claude Code.",
-      'La suite : corriger le PCB, puis ajouter la batterie.'],
+      'La suite : souder le prototype, corriger le PCB, puis ajouter la batterie.'],
     liens: [['https://github.com/nassim78belabed-gif/ipod-ok-computer', 'Projet sur GitHub']]
   },
   'p-domostore': {
