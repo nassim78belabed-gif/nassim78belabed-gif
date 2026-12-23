@@ -571,21 +571,42 @@
     });
     toy(g, 'Manette', 900, function (k) { jeu = 1 - k; g.rotation.y = 0.3 + shake(k, 70) * 0.06; g.position.x = -0.36 + shake(k, 95) * 0.004; }).tap = tapManette;
   }
-  // affiche en noir et blanc : cases et lignes de vitesse (dessin original)
-  function poster() {
-    var tex = canvasTex(384, 512, function (g, w, h) {
-      var r = rng(31); g.fillStyle = '#f4f3ee'; g.fillRect(0, 0, w, h);
-      [[16, 16, 352, 190], [16, 222, 168, 274], [200, 222, 168, 128], [200, 366, 168, 130]].forEach(function (c, i) {
-        g.save(); g.beginPath(); g.rect(c[0], c[1], c[2], c[3]); g.clip();
-        var cx = c[0] + c[2] * (0.35 + r() * 0.3), cy = c[1] + c[3] * (0.35 + r() * 0.3);
-        if (i === 1) { g.fillStyle = '#15161a'; g.fillRect(c[0], c[1], c[2], c[3]); }
-        g.strokeStyle = i === 1 ? '#f4f3ee' : '#15161a';
-        for (var k = 0; k < 90; k++) { var a = r() * 6.283, d = 40 + r() * 40; g.lineWidth = 0.6 + r() * 3; g.beginPath(); g.moveTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); g.lineTo(cx + Math.cos(a) * 420, cy + Math.sin(a) * 420); g.stroke(); }
-        g.restore(); g.strokeStyle = '#15161a'; g.lineWidth = 5; g.strokeRect(c[0], c[1], c[2], c[3]);
+  // mur bleu : mes deux vrais badges Claude Academy (assets/certificats.js) et mon prix (dessin original)
+  function posters() {
+    var F = '"Barlow Semi Condensed", Arial, sans-serif', g = new THREE.Group(), list = [];
+    function txt(c, s, x, y, px, w) { c.font = (w || 600) + ' ' + px + 'px ' + F; c.fillText(s, x, y); }
+    function add(w, h, y, r, color) {
+      var geo = new THREE.ShapeGeometry(rrShape(w, h, r), 8), q = geo.attributes.position, uv = geo.attributes.uv;
+      for (var i = 0; i < q.count; i++) uv.setXY(i, 0.5 + q.getX(i) / w * 0.995, 0.5 + q.getY(i) / h * 0.995);
+      geo.translate(0, -h / 2 + 0.014, 0);                                     // il pend à sa punaise
+      var p = new THREE.Group(), m = put(new THREE.Mesh(geo, mat(color, 0.9)), 0, 0, 0, p);
+      m.userData.keep = true;
+      ball(0.006, mat(0xf4f1e8, 0.4), 0, 0, 0.004, p);
+      p.position.set(0, y, 0.004 + list.length * 0.001); g.add(p); list.push(p);
+      return m;
+    }
+    function image(m, tex) { m.material.dispose(); m.material = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16 }); }
+    var badges = [add(0.42, 0.286, 0.4, 0.011, 0xd97757), add(0.42, 0.286, 0.094, 0.011, 0xd97757)];
+    image(add(0.42, 0.18, -0.212, 0.002, 0xa61b12), canvasTex(1102, 472, function (c, w, h) {
+      c.fillStyle = '#a61b12'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff';
+      txt(c, '3', 50, 372, 430); txt(c, 'e', 250, 170, 130); txt(c, 'prix', 245, 372, 130);
+      c.fillRect(505, 70, 4, h - 140);
+      txt(c, 'Olympiades des', 550, 135, 82); txt(c, "Sciences de l'Ingénieur", 550, 215, 53);
+      txt(c, 'Académie de Versailles', 550, 310, 50, 400); txt(c, 'Domostore · mai 2025', 550, 375, 50, 400);
+    }));
+    g.position.set(-1.295, 1.34, 0.1); g.rotation.y = Math.PI / 2; scene.add(g);
+    g.userData.mur = true; tag(g, 'Formations et prix', '#certifs');
+    loadModel('CERTIFICATS', 'certificats.js?v=1', function () {
+      window.CERTIFICATS.forEach(function (src, i) {
+        var img = new Image();
+        img.onload = function () {
+          var tex = new THREE.Texture(img); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8; tex.needsUpdate = true;
+          image(badges[i], tex); render();
+        };
+        img.src = src;
       });
     });
-    var m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
-    m.rotation.y = Math.PI / 2; m.position.set(-1.29, 1.4, 0.1); scene.add(m);
+    anim(g, 0, function (a, s) { list.forEach(function (p, i) { p.rotation.z = a * 0.02 * Math.sin(s * 2 + i * 1.7); }); });
   }
   function metaGlasses() {
     var g = new THREE.Group(), black = mat(0x0c0c0e, 0.3), acrylic = mat(0xd8dbe0, 0.25, 0.1, { transparent: true, opacity: 0.6 });
@@ -991,7 +1012,7 @@
   // angle de vue (gauche-droite, haut-bas) et place prise à l'écran, objet par objet
   var VUES = {
     '#academiques': [-0.3, 0.16, 0.62], '#perso': [0.12, 0.5, 0.7], '#p-fablab': [0.15, 0.42, 1.15], '#cv': [0.12, 0.08, 0.72], '#contact': [0.3, 0.08, 0.66],
-    '#experience': [-0.22, 0.04, 0.72], '#medaille': [0.2, 0.05, 0.6], '#canada': [0.25, 0.03, 0.72],
+    '#experience': [-0.22, 0.04, 0.72], '#medaille': [0.2, 0.05, 0.6], '#canada': [0.25, 0.03, 0.72], '#certifs': [1.32, 0.04, 0.8],
     '#p-ultrason': [0.3, 0.3, 0.6], '#p-bip': [-0.3, 0.1, 0.66], '#p-cachan': [0.35, 0.34, 0.6], '#p-escape': [0.3, 0.2, 0.6],
     '#p-thermo': [0.15, 0.06, 0.66], '#p-ipod': [0.25, 0.06, 0.6], '#p-domostore': [-0.2, 0.08, 0.66]
   };
@@ -1001,8 +1022,10 @@
     var v = VUES[g.userData.href] || [0.15, 0.12, 0.6], wide = s.w > 760;
     var pw = wide ? panel.offsetWidth + 16 : 0, ph = wide ? 0 : panel.offsetHeight;
     var fw = s.w - pw, fh = s.h - ph, k = s.h / (2 * Math.tan(camera.fov * Math.PI / 360));
+    if (g.userData.mur) d.set(d.z, d.y, 0);                                    // accroché au mur de gauche : on le regarde de côté
     var r = k * Math.max(d.x / (fw * v[2]), (d.y + d.z * Math.sin(v[1])) / (fh * v[2])) + d.z / 2;
     focusL.position.set(c.x - 0.35, c.y + 0.55, c.z + 1.3); focusL.target.position.copy(c);
+    if (g.userData.mur) focusL.position.set(c.x + 1.3, c.y + 0.4, c.z + 0.4);
     focusL.angle = Math.min(0.6, Math.max(0.16, Math.atan(Math.max(d.x, d.y) * 1.2 / 1.45)));
     return { az: v[0] + spin.az, el: v[1] + spin.el, r: Math.max(0.5, r), tx: c.x, ty: c.y, tz: c.z, ox: pw / 2, oy: ph / 2 };
   }
@@ -1246,7 +1269,7 @@
     room(); lights();
     monitor(-0.28, 0.1, pcbScreen()); monitor(0.28, -0.1, robotScreen());
     keyboard(); mouseAndPad(); oscilloscope(); breadboardAndEsp(); solderingIron();
-    lamp(); micro(); gamepad(); poster(); metaGlasses(); smartphone(); jinxGrenade(); jinxPop(); shelf(); target(); canadaFlag(); medal();
+    lamp(); micro(); gamepad(); posters(); metaGlasses(); smartphone(); jinxGrenade(); jinxPop(); shelf(); target(); canadaFlag(); medal();
     scene.traverse(function (o) { if (o.isMesh && !o.userData.ghost) { o.castShadow = true; o.receiveShadow = true; } });
     live = !reduced;
     intro(); bind(); resize(); applyTheme();

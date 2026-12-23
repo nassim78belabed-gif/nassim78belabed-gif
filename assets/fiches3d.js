@@ -127,8 +127,15 @@ window.FICHES3D = {
     texte: 'BUT GEII, parcours Électronique et systèmes embarqués, à l\'IUT de Vélizy-Rambouillet (2025-2028).',
     fiches: [['Embarqué', 'ESP32, Arduino, Raspberry Pi, 8051 en C'], ['Électronique', 'KiCad, LTspice, analogique et numérique'],
       ['Programmation', 'C, C++, Python, Matlab, LabVIEW'], ['Fabrication', 'Fusion 360, SolidWorks, impression 3D, gravure de PCB'],
-      ['Langues', 'Français, anglais B1']],
+      ['Langues', 'Français, anglais B1'], ['Au mur', 'Formations et prix', '#certifs']],
     action: ['assets/cv-nassim-belabed.pdf', 'Télécharger le CV (PDF)', 1]
+  },
+  certifs: {
+    tab: 'cv', titre: 'Formations et prix',
+    texte: 'Ce que j\'ai accroché au mur : deux formations en ligne et un prix.',
+    fiches: [['Claude Academy (Anthropic) · septembre 2026', 'Claude Code 101 : vérifier', 'https://academy.claude.com/verify/c43023cdd3af2f0b167e8c428ac27e1b'],
+      ['Claude Academy (Anthropic) · septembre 2026', 'Claude 101 : vérifier', 'https://academy.claude.com/verify/1cea9bfdb9d62f94ad1d2ea32430078b'],
+      ['Olympiades des Sciences de l\'Ingénieur · mai 2025', '3e prix académique : voir Domostore', '#p-domostore']]
   },
   contact: {
     tab: 'contact', titre: 'Me contacter',
