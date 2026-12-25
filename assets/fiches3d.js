@@ -56,11 +56,11 @@ window.FICHES3D = {
   'p-escape': {
     tab: 'academiques', parent: 'academiques', page: 'p-escape', titre: 'Escape Race',
     texte: "Un robot autonome en matériaux recyclés, qui doit sortir le plus vite possible d'une zone pleine d'obstacles.",
-    chiffres: [['1er prix', 'Escape Race 2026', 1], ['2', 'capteurs à ultrasons'], ['4', 'étudiants']],
+    chiffres: [['1er prix', 'Escape Race 2026', 1], ['2', 'capteurs à ultrasons'], ['5', 'étudiants']],
     photo: ['escape-finale-robots.jpg', 'Les robots des équipes, en matériaux de récupération'],
     points: ['Obstacle à moins de 20 cm : il recule et tourne.',
       "Mur trop proche à gauche : il corrige sans s'arrêter, donc il gagne du temps.",
-      'Ma partie : toute la technique, de la conception à la programmation.'],
+      'Ma partie : j\'ai participé à tous les aspects du robot.'],
     liens: [['https://github.com/nassim78belabed-gif/escape-race', 'Code sur GitHub']]
   },
   'p-thermo': {

@@ -901,22 +901,65 @@
     var deg = 21;
     anim(thermo, 0, function (a, s) { var v = Math.round(21 + 4 * Math.sin(s * 0.45)); if (v !== deg) { deg = v; seg.draw(v); seg.tex.needsUpdate = true; } });
 
-    // Escape Race : petit robot blanc, 4 roues, capteurs à ultrasons à l'avant
-    var esc = new THREE.Group(), wheels = [];
-    slab(0.07, 0.11, 0.03, 0.01, white, 0, 0.032, 0, esc);
-    [[-0.045, -0.035], [0.045, -0.035], [-0.045, 0.035], [0.045, 0.035]].forEach(function (p) {
-      var w = cyl(0.02, 0.02, 0.014, black, p[0], 0.02, p[1], esc); w.rotation.z = Math.PI / 2;
-      var hub = cyl(0.008, 0.008, 0.0145, mat(0xd33a30, 0.5), p[0], 0.02, p[1], esc); hub.rotation.z = Math.PI / 2;
-      box(0.0145, 0.026, 0.004, mat(0xb9bec6, 0.4, 0.5), 0, 0, 0, hub).rotation.z = Math.PI / 2; wheels.push(w, hub);
+    // Escape Race : le vrai robot, d'après les photos de la finale. Une bouteille bleue, 2 roues à l'arrière, une roulette à l'avant
+    var esc = new THREE.Group(), corps = new THREE.Group(), roues = [], bleu = mat(0x1f5c94, 0.17, 0.1, { side: THREE.DoubleSide });
+    esc.add(corps); corps.position.y = 0.031; corps.rotation.x = 0.035;
+    // la bouteille, couchée le long de z : rayon selon la position (fond strié, taille, avant froissé, goulot)
+    var BL = 0.122, rayonB = function (t) {
+      var z = t * BL, r = z < 0.004 ? 0.0135 + 0.0045 * Math.sqrt(z / 0.004) : z < 0.026 ? 0.018 : z < 0.066 ? 0.0168 : z < 0.076 ? 0.0168 + 0.003 * (z - 0.066) / 0.01 : z < 0.094 ? 0.0198 : 0.0198 - 0.0122 * Math.pow((z - 0.094) / 0.028, 1.35);
+      return r - (z > 0.004 && z < 0.072 ? 0.0009 * Math.pow(Math.abs(Math.sin(z * Math.PI / 0.0062)), 6) : 0);
+    };
+    (function () {
+      var nz = petit ? 90 : 170, na = petit ? 40 : 72, pos = [], idx = [], i, j;
+      for (i = 0; i <= nz; i++) for (j = 0; j <= na; j++) {
+        var t = i / nz, an = (j % na) / na * Math.PI * 2, r = rayonB(t), f = Math.max(0, Math.min(1, (t - 0.55) / 0.1)) * Math.min(1, (1 - t) / 0.12);
+        r += f * 0.0042 * (bruit(Math.cos(an) * 2.2 + 9 + t * 5, Math.sin(an) * 2.2 + 9 + t * 11) - 0.55) + f * 0.0016 * (bruit(Math.cos(an) * 6 + 30, Math.sin(an) * 6 + 30 + t * 34) - 0.5);
+        pos.push(Math.sin(an) * r, Math.cos(an) * r, t * BL - 0.058);
+      }
+      for (i = 0; i < nz; i++) for (j = 0; j < na; j++) {
+        var z = (i + 0.5) / nz * BL, d = Math.min(j + 0.5, na - j - 0.5) / na * 360;
+        if (z > 0.03 && z < 0.069 && d < 48) continue;                          // ouverture découpée sur le dessus
+        var p = i * (na + 1) + j; idx.push(p, p + na + 1, p + 1, p + 1, p + na + 1, p + na + 2);
+      }
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      corps.add(new THREE.Mesh(g, bleu));
+    })();
+    var fond = cyl(0.0136, 0.0136, 0.001, bleu, 0, 0, -0.0578, corps); fond.rotation.x = Math.PI / 2;
+    var ruban = cyl(0.0085, 0.0098, 0.008, mat(0xd8c7a0, 0.85), 0, 0, 0.0635, corps); ruban.rotation.x = Math.PI / 2;
+    var bouchon = cyl(0.0074, 0.0078, 0.009, mat(0x1b2f8f, 0.45), 0, 0, 0.0715, corps); bouchon.rotation.x = Math.PI / 2;
+    // dans l'ouverture : la carte Arduino, un boîtier et les fils
+    box(0.021, 0.0015, 0.036, mat(0x0f6a72, 0.5), 0, 0.006, -0.009, corps); box(0.009, 0.006, 0.011, black, -0.004, 0.0125, 0.0, corps); box(0.008, 0.008, 0.009, white, 0.004, 0.0115, 0.0075, corps); box(0.003, 0.004, 0.022, black, 0.008, 0.0085, -0.01, corps);
+    [[0xc8402e, 0.004, 0.026], [0xd97a3a, 0.0, 0.0285], [0xc8402e, -0.005, 0.025], [0xefe9dc, 0.007, 0.0235]].forEach(function (f, i) {
+      cable([[f[1], 0.008, -0.022], [f[1] + 0.002, f[2] - 0.004, -0.016], [f[1] - 0.001, f[2], -0.004 + i * 0.002], [f[1] * 0.6, 0.0215, 0.012], [f[1] * 0.4, 0.013, 0.017]], 0.0006, mat(f[0], 0.5), corps);
     });
-    box(0.05, 0.02, 0.004, mat(0x1d5fb0, 0.5), 0, 0.048, 0.056, esc);
-    [-0.014, 0.014].forEach(function (x) { var e = cyl(0.0085, 0.0085, 0.012, metal, x, 0.048, 0.062, esc); e.rotation.x = Math.PI / 2; var d = cyl(0.005, 0.005, 0.002, black, x, 0.048, 0.0685, esc); d.rotation.x = Math.PI / 2; });
-    esc.position.set(0.02, base, -0.35); esc.scale.setScalar(1.4); scene.add(esc); tag(esc, 'Escape Race', '#p-escape');
+    // capteur à ultrasons : une petite carte et ses deux « yeux »
+    function yeux(parent, r, e) {
+      box(e * 2 + r * 2 + 0.002, r * 2 + 0.002, 0.0012, mat(0x20303c, 0.5), 0, 0, 0, parent);
+      [-e, e].forEach(function (x) { var o = cyl(r, r, 0.0075, metal, x, 0, 0.0042, parent); o.rotation.x = Math.PI / 2; var n = cyl(r * 0.74, r * 0.74, 0.0006, black, x, 0, 0.0081, parent); n.rotation.x = Math.PI / 2; });
+    }
+    var avant = new THREE.Group(); avant.position.set(0, 0.0128, 0.0535); avant.rotation.x = -0.12; corps.add(avant); yeux(avant, 0.0043, 0.0062);
+    var cote = new THREE.Group(); cote.position.set(0.0128, 0.0055, -0.0065); cote.rotation.y = Math.PI / 2; corps.add(cote); yeux(cote, 0.0043, 0.0062);
+    box(0.002, 0.0065, 0.01, black, 0.0172, 0.0055, -0.04, corps);                // interrupteur
+    // renforts plats, percés, de chaque côté
+    [-1, 1].forEach(function (c) { var m = mat(0xa9c9c6, 0.45); limb([c * 0.0178, -0.004, -0.03], [c * 0.0178, -0.0015, 0.006], 0.0007, m, corps); limb([c * 0.0178, -0.0072, -0.03], [c * 0.0178, -0.0065, 0.006], 0.0007, m, corps); for (var i = 0; i < 5; i++) limb([c * 0.0178, i % 2 ? -0.0068 : -0.0035, -0.03 + i * 0.0072], [c * 0.0178, i % 2 ? -0.0025 : -0.0068, -0.0228 + i * 0.0072], 0.0006, m, corps); });
+    // roues percées à l'arrière, servomoteurs, et roulette noire à l'avant
+    var jante = canvasTex(256, 256, function (g) {
+      g.fillStyle = '#ece4d2'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#2a2622';
+      for (var y = -3; y <= 3; y++) for (var x = -3; x <= 3; x++) { if (Math.abs(x) + Math.abs(y) > 4 || (x + y) % 2 && Math.abs(x) + Math.abs(y) > 3) continue; g.beginPath(); g.arc(128 + x * 27, 128 + y * 27, x || y ? 6.5 : 8, 0, 7); g.fill(); }
+    });
+    [-1, 1].forEach(function (c) {
+      var w = new THREE.Group(); w.position.set(c * 0.0215, 0.0135, -0.03); esc.add(w); roues.push(w);
+      cyl(0.0135, 0.0135, 0.0055, black, 0, 0, 0, w).rotation.z = Math.PI / 2;
+      var d = put(new THREE.Mesh(new THREE.CircleGeometry(0.0116, 40), mat(0xffffff, 0.6, 0, { map: jante })), c * 0.0029, 0, 0, w); d.rotation.y = c * Math.PI / 2;
+      box(0.012, 0.011, 0.02, mat(0x23262c, 0.5), c * 0.011, 0.0135, -0.03, esc);
+    });
+    box(0.009, 0.006, 0.01, black, 0, 0.0085, 0.036, esc); ball(0.004, black, 0, 0.004, 0.037, esc);
+    esc.position.set(0.012, base, -0.35); esc.rotation.y = -0.8; esc.scale.setScalar(1.3); scene.add(esc); tag(esc, 'Escape Race', '#p-escape'); hitZone(esc, 0.05, 0.05, 0.13, 0.025, 0.005);
     // il regarde à gauche, à droite, et ses roues tournent
     var roll = 0;
     anim(esc, 0, function (a, s) {
-      roll += a * 0.22; wheels.forEach(function (o) { o.rotation.x = roll; });
-      esc.rotation.y = a * 0.38 * Math.sin(s * 1.4); esc.position.z = -0.35 + a * 0.012 * Math.sin(s * 2.8);
+      roll += a * 0.22; roues.forEach(function (o) { o.rotation.x = roll; });
+      esc.rotation.y = -0.8 + a * 0.3 * Math.sin(s * 1.4); esc.position.z = -0.35 + a * 0.01 * Math.sin(s * 2.8);
     });
 
     // mesure de distance par ultrasons : boîtier gris ouvert, Raspberry Pi, SleepyBee, capteur en façade
